@@ -191,10 +191,20 @@ Each Pokémon entry follows this schema:
 
 ---
 
-## 📄 License
+## 📄 Legal & Attribution
 
-This is a personal, local-only project. Not intended for public distribution.
+**This is an unofficial, non-commercial fan project.**
 
-Pokémon is a trademark of Nintendo, Game Freak, and The Pokémon Company.
-Pokémon Champions is developed by DeNA/The Pokémon Company.
-This tool is an unofficial fan project for personal competitive analysis.
+It is **not affiliated with, endorsed by, sponsored by, or approved by** Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company, or DeNA Co., Ltd.
+
+- **Pokémon** and **Pokémon Champions** are registered trademarks of Nintendo, Creatures Inc., and GAME FREAK inc.
+- All Pokémon names, character designs, artwork, and related intellectual property belong to their respective owners.
+- This repository contains **no game code, ROM data, or ripped assets**. All application and UI code is original work.
+- Pokémon data (stats, moves, abilities, items, natures) is retrieved from the community-run **[PokéAPI](https://pokeapi.co/)**. PokéAPI is not affiliated with Nintendo or The Pokémon Company and serves its data for non-commercial use.
+- Sprite images are **hotlinked** from the PokéAPI sprites repository and are **not hosted in this repository**. They remain the property of their respective owners.
+
+**Data credit:** [PokéAPI](https://pokeapi.co/) — thank you to the PokéAPI community for keeping the data open.
+
+**Takedown requests:** If you are a rights holder and would like any content removed, please open an issue and it will be addressed promptly.
+
+**Code license:** original application code in this repository is released under the [MIT License](./LICENSE). The Pokémon intellectual property referenced by this project is **not** covered by that license and remains with its owners. See [NOTICE.md](./NOTICE.md) for details.
