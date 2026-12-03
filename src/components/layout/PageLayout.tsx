@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { DisclaimerFooter } from './DisclaimerFooter';
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -21,6 +22,9 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
         <main className="flex-grow overflow-x-hidden">
           {children}
         </main>
+
+        {/* Legal disclaimer - must remain visible */}
+        <DisclaimerFooter />
       </div>
     </div>
   );
