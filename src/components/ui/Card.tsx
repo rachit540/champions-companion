@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -22,14 +21,16 @@ export const Card: React.FC<CardProps> = ({
     borderless: 'bg-surface-900 shadow-sm',
   };
 
+  const hoverClass = hoverable 
+    ? (variant === 'glass' ? 'transition-all duration-300 hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/5 hover:-translate-y-1' : 'transition-all duration-300 hover:border-surface-700 hover:shadow-lg hover:-translate-y-1')
+    : '';
+
   return (
-    <motion.div
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      whileTap={{ y: 2 }}
+    <div
+      className={`${baseClasses} ${variantClasses[variant]} ${hoverClass} ${className}`}
       {...props}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
