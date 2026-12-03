@@ -15,18 +15,18 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const baseClasses = 'rounded-2xl overflow-hidden';
-
+  
   const variantClasses = {
-    default: 'bg-charcoal border border-ivory/20 shadow-lg',
-    glass: 'bg-charcoal/30 border border-ivory/10 backdrop-blur-sm',
-    borderless: 'bg-charcoal shadow-sm',
+    default: 'bg-surface-900 border border-surface-800/80 shadow-md',
+    glass: 'glass-card',
+    borderless: 'bg-surface-900 shadow-sm',
   };
 
   return (
     <motion.div
       className={`${baseClasses} ${variantClasses[variant]} ${className}`}
-      whileHover={{ y: -6, transition: { duration: 0.3 } }}
-      whileTap={{ y: 4 }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      whileTap={{ y: 2 }}
       {...props}
     >
       {children}

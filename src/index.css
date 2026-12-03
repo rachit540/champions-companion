@@ -1,129 +1,113 @@
-/** 
- * PokAcmon Champions Companion - "Poké-Night" Theme 
- * Vibrant dark theme with Pokémon type accents 
+/**
+ * Pokémon Champions Companion — Design System
+ * 
+ * TailwindCSS v4 CSS-first configuration.
+ * All design tokens, custom colors, type colors, and base styles
+ * are defined here using the @theme directive.
  */
 
-/* 
- * Font Import 
- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
 
-/* 
- * Theme Tokens - Poké-Night Color Palette 
- * A vibrant dark theme inspired by Pokémon typings and night battles 
- */
+/* ─── Theme Tokens ───────────────────────────────────────────── */
+@theme {
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-/* 
- * Primary Palette - Sunburst Orange (Charizard vibes) 
- */
---color-primary-50: #fff7ec;
---color-primary-100: #ffedd5;
---color-primary-200: #fed7aa;
---color-primary-300: #fb923c;
---color-primary-400: #fd79a8;
---color-primary-500: #ff6b35;
---color-primary-600: #ea580c;
---color-primary-700: #c2410c;
---color-primary-800: #9a3412;
---color-primary-900: #7c2d12;
+  /* Primary palette — electric blue with warm accents */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
 
-/* 
- * Accent Palette - Electric Purple (Psychic types) 
- */
---color-accent-50: #faf5ff;
---color-accent-100: #f3e8ff;
---color-accent-200: #e9d8fd;
---color-accent-300: #e4c1f9;
---color-accent-400: #dfa6f1;
---color-accent-500: #7c3aed;
---color-accent-600: #6b21a8;
---color-accent-700: #581c87;
---color-accent-800: #441570;
---color-accent-900: #321060;
+  /* Accent palette — amber/gold */
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
 
-/* 
- * Surface Colors - Dark Theme Base 
- */
---color-surface-50: #0a0f2a;
---color-surface-100: #101532;
---color-surface-200: #161b3a;
---color-surface-300: #1c2245;
---color-surface-400: #222951;
---color-surface-500: #28305d;
---color-surface-600: #2e3665;
---color-surface-700: #343d7a;
---color-surface-800: #3a4688;
---color-surface-850: #272e5a;
---color-surface-900: #0a0f2a;
---color-surface-950: #050811;
+  /* Surface colors for dark mode */
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-850: #172032;
+  --color-surface-900: #0f172a;
+  --color-surface-950: #020617;
 
-/* 
- * Pokémon Type Colors - Updated for New Palette 
- * These are used across type badges, charts, bars, and UI elements 
- */
---color-type-normal: #A8A77A;
---color-type-fire: #FF6B35;        /* Sunburst orange */
---color-type-water: #4A90E2;       /* Calm blue */
---color-type-electric: #FDD835;    /* Electric yellow */
---color-type-grass: #7FD56F;       /* Fresh green */
---color-type-ice: #64B5F6;         /* Cool cyan */
---color-type-fighting: #D32F2F;    /* Deep red */
---color-type-poison: #AB47BC;      /* Purple */
---color-type-ground: #FFA726;      /* Warm orange */
---color-type-flying: #AB47BC;      /* Purple-lavender */
---color-type-psychic: #FF00FF;     /* Electric magenta */
---color-type-bug: #AED581;         /* Lime green */
---color-type-rock: #FFB300;        /* Gold */
---color-type-ghost: #BD21DD;       /* Vibrant purple */
---color-type-dragon: #673AB7;      /* Royal purple */
---color-type-dark: #212121;        /* Dark gray */
---color-type-steel: #78909C;       /* Cool gray */
---color-type-fairy: #EC407A;       /* Pink */
+  /* Pokémon Type Colors — used across type badges, charts, bars */
+  --color-type-normal: #A8A77A;
+  --color-type-fire: #EE8130;
+  --color-type-water: #6390F0;
+  --color-type-electric: #F7D02C;
+  --color-type-grass: #7AC74C;
+  --color-type-ice: #96D9D6;
+  --color-type-fighting: #C22E28;
+  --color-type-poison: #A33EA1;
+  --color-type-ground: #E2BF65;
+  --color-type-flying: #A98FF3;
+  --color-type-psychic: #F95587;
+  --color-type-bug: #A6B91A;
+  --color-type-rock: #B6A136;
+  --color-type-ghost: #735797;
+  --color-type-dragon: #6F35FC;
+  --color-type-dark: #705746;
+  --color-type-steel: #B7B7CE;
+  --color-type-fairy: #D685AD;
 
-/* 
- * Semantic Colors 
- */
---color-danger-500: #ff5f57;
---color-danger-600: #e63946;
---color-success-500: #81c784;
---color-success-600: #66bb6a;
---color-warning-500: #fdd835;
---color-warning-600: #fbc02d;
+  /* Semantic colors */
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
 
-/* 
- * Stat Bar Colors - Updated to match new type palette 
- */
---color-stat-hp: #FF6B35;          /* Sunburst orange for HP */
---color-stat-attack: #FF9F43;      /* Light orange */
---color-stat-defense: #7C3AED;     /* Electric purple */
---color-stat-spatk: #A855F7;       /* Purple */
---color-stat-spdef: #00E676;       /* Bright green */
---color-stat-speed: #FDD835;       /* Electric yellow */
+  /* Stat bar colors */
+  --color-stat-hp: #FF5959;
+  --color-stat-attack: #F5AC78;
+  --color-stat-defense: #FAE078;
+  --color-stat-spatk: #9DB7F5;
+  --color-stat-spdef: #A7DB8D;
+  --color-stat-speed: #FA92B2;
 
-/* 
- * Animations 
- */
---animate-fade-in: fade-in 0.4s ease-out both;
---animate-slide-up: slide-up 0.3s ease-out both;
---animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  /* Animations */
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-slide-up: slide-up 0.3s ease-out both;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
 
-/* Keyframes */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); }
+    50%      { box-shadow: 0 0 20px rgba(59, 130, 246, 0.25); }
+  }
 }
 
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.15), 0 0 30px rgba(251, 191, 36, 0.05); }
-  50%      { box-shadow: 0 0 25px rgba(251, 191, 36, 0.25), 0 0 40px rgba(124, 58, 237, 0.15); }
-}
-
-/* Base Styles */
+/* ─── Base Styles ────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
 }
@@ -133,11 +117,11 @@ html {
 }
 
 body {
-  @apply bg-surface-950 text-ivory font-sans antialiased;
+  @apply bg-surface-950 text-surface-100 font-sans antialiased;
   min-height: 100vh;
 }
 
-/* Scrollbar Styling */
+/* ─── Scrollbar Styling ──────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -148,30 +132,30 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-charcoal rounded-full;
+  @apply bg-surface-600 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-sunburst;
+  @apply bg-surface-500;
 }
 
-/* Glass Card */
+/* ─── Glass Card ─────────────────────────────────────────────── */
 .glass-card {
-  @apply bg-charcoal/30 backdrop-blur-xl border border-ivory/15 rounded-2xl;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  @apply bg-surface-900/60 backdrop-blur-xl border border-surface-700/50 rounded-2xl;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 }
 
 .glass-card-hover {
-  @apply bg-charcoal/40 backdrop-blur-xl border border-ivory/20 rounded-2xl transition-all duration-300;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  @apply bg-surface-900/60 backdrop-blur-xl border border-surface-700/50 rounded-2xl transition-all duration-300;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 }
 
 .glass-card-hover:hover {
-  @apply border-primary-400/30 shadow-lg shadow-primary-400/10;
+  @apply border-primary-500/30 shadow-lg shadow-primary-500/10;
   transform: translateY(-2px);
 }
 
-/* Stat Bars */
+/* ─── Stat Bars ──────────────────────────────────────────────── */
 .stat-bar {
   @apply h-3 rounded-full overflow-hidden bg-surface-800;
 }
@@ -180,46 +164,46 @@ body {
   @apply h-full rounded-full transition-all duration-700 ease-out;
 }
 
-/* Stat-specific colors using new palette */
+/* Stat-specific colors */
 .stat-hp { background: var(--color-stat-hp); }
 .stat-attack { background: var(--color-stat-attack); }
 .stat-defense { background: var(--color-stat-defense); }
-.stat-spatk { background: var(--color-accent-500); }
-.stat-spdef { background: var(--color-success-500); }
-.stat-speed { background: var(--color-warning-500); }
+.stat-spatk { background: var(--color-stat-spatk); }
+.stat-spdef { background: var(--color-stat-spdef); }
+.stat-speed { background: var(--color-stat-speed); }
 
-/* Type Badges */
+/* ─── Type Badge ─────────────────────────────────────────────── */
 .type-badge {
   @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white;
 }
 
-.type-badge-normal { background: var(--color-type-normal); color: #1a1a2e; }
-.type-badge-fire { background: var(--color-type-fire); color: #1a1a2e; }
-.type-badge-water { background: var(--color-type-water); color: #1a1a2e; }
+.type-badge-normal { background: var(--color-type-normal); }
+.type-badge-fire { background: var(--color-type-fire); }
+.type-badge-water { background: var(--color-type-water); }
 .type-badge-electric { background: var(--color-type-electric); color: #1a1a2e; }
-.type-badge-grass { background: var(--color-type-grass); color: #1a1a2e; }
+.type-badge-grass { background: var(--color-type-grass); }
 .type-badge-ice { background: var(--color-type-ice); color: #1a1a2e; }
-.type-badge-fighting { background: var(--color-type-fighting); color: #fff; }
-.type-badge-poison { background: var(--color-type-poison); color: #fff; }
+.type-badge-fighting { background: var(--color-type-fighting); }
+.type-badge-poison { background: var(--color-type-poison); }
 .type-badge-ground { background: var(--color-type-ground); color: #1a1a2e; }
-.type-badge-flying { background: var(--color-type-flying); color: #fff; }
-.type-badge-psychic { background: var(--color-type-psychic); color: #fff; }
-.type-badge-bug { background: var(--color-type-bug); color: #1a1a2e; }
-.type-badge-rock { background: var(--color-type-rock); color: #1a1a2e; }
-.type-badge-ghost { background: var(--color-type-ghost); color: #fff; }
-.type-badge-dragon { background: var(--color-type-dragon); color: #fff; }
-.type-badge-dark { background: var(--color-type-dark); color: #fff; }
+.type-badge-flying { background: var(--color-type-flying); }
+.type-badge-psychic { background: var(--color-type-psychic); }
+.type-badge-bug { background: var(--color-type-bug); }
+.type-badge-rock { background: var(--color-type-rock); }
+.type-badge-ghost { background: var(--color-type-ghost); }
+.type-badge-dragon { background: var(--color-type-dragon); }
+.type-badge-dark { background: var(--color-type-dark); }
 .type-badge-steel { background: var(--color-type-steel); color: #1a1a2e; }
-.type-badge-fairy { background: var(--color-type-fairy); color: #fff; }
+.type-badge-fairy { background: var(--color-type-fairy); }
 
-/* Effectiveness Colors */
+/* ─── Effectiveness Colors ───────────────────────────────────── */
 .eff-super { @apply bg-success-500/20 text-success-500 border-success-500/30; }
 .eff-not-very { @apply bg-danger-500/20 text-danger-500 border-danger-500/30; }
-.eff-immune { @apply bg-surface-800/20 text-surface-400 border-surface-600/30; }
-.eff-quad { @apply bg-primary-400/30 text-primary-300 border-primary-300/40 font-bold; }
+.eff-immune { @apply bg-surface-700/20 text-surface-400 border-surface-600/30; }
+.eff-quad { @apply bg-success-500/40 text-success-500 border-success-500/50 font-bold; }
 .eff-quarter { @apply bg-danger-500/10 text-danger-500/70 border-danger-500/20; }
 
-/* Transitions */
+/* ─── Transitions ────────────────────────────────────────────── */
 .transition-base {
   @apply transition-all duration-150 ease-in-out;
 }
@@ -228,36 +212,36 @@ body {
   @apply transition-all duration-300 ease-in-out;
 }
 
-/* Glow Effects */
+/* ─── Glow Effects ───────────────────────────────────────────── */
 .glow-primary {
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.2), 0 0 40px rgba(251, 191, 36, 0.1);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 40px rgba(59, 130, 246, 0.05);
 }
 
 .glow-accent {
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2), 0 0 40px rgba(124, 58, 237, 0.1);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.15), 0 0 40px rgba(245, 158, 11, 0.05);
 }
 
-/* Page Layout */
+/* ─── Page Layout ────────────────────────────────────────────── */
 .page-container {
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
 }
 
 .page-title {
-  @apply text-3xl font-bold text-ivory mb-2;
+  @apply text-3xl font-bold text-white mb-2;
 }
 
 .page-subtitle {
-  @apply text-surface-300 text-sm;
+  @apply text-surface-400 text-sm;
 }
 
-/* Focus Styles */
+/* ─── Focus Styles ───────────────────────────────────────────── */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-primary-400;
+  @apply outline-2 outline-offset-2 outline-primary-500;
 }
 
-/* Threat Level Stars */
-.threat-critical { @apply text-danger-400; }
-.threat-high { @apply text-warning-400; }
-.threat-moderate { @apply text-accent-300; }
-.threat-low { @apply text-success-300; }
-.threat-minimal { @apply text-faded; }
+/* ─── Threat Level Stars ─────────────────────────────────────── */
+.threat-critical { @apply text-danger-500; }
+.threat-high { @apply text-warning-500; }
+.threat-moderate { @apply text-accent-400; }
+.threat-low { @apply text-success-500; }
+.threat-minimal { @apply text-surface-400; }
