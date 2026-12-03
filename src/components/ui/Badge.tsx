@@ -1,6 +1,7 @@
 import React from 'react';
 import type { PokemonType } from '../../types/pokemon';
 import { getTypeBadgeClass } from '../../lib/type-calc';
+import { motion } from 'framer-motion';
 
 interface BadgeProps {
   children?: React.ReactNode;
@@ -17,9 +18,13 @@ export const Badge: React.FC<BadgeProps> = ({
 }) => {
   if (type) {
     return (
-      <span className={`${getTypeBadgeClass(type)} ${className}`}>
+      <motion.span
+        className={`${getTypeBadgeClass(type)} ${className}`}
+        whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
+        whileTap={{ scale: 0.95 }}
+      >
         {type}
-      </span>
+      </motion.span>
     );
   }
 
@@ -34,10 +39,12 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   return (
-    <span
+    <motion.span
       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide ${variantClasses[variant]} ${className}`}
+      whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
+      whileTap={{ scale: 0.95 }}
     >
       {children}
-    </span>
+    </motion.span>
   );
 };

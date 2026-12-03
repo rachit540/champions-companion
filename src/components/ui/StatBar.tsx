@@ -1,5 +1,6 @@
 import React from 'react';
 import type { StatName } from '../../types/pokemon';
+import { motion } from 'framer-motion';
 
 interface StatBarProps {
   label: string;
@@ -49,10 +50,15 @@ export const StatBar: React.FC<StatBarProps> = ({
 
       {/* Progress Bar Container */}
       <div className="flex-1 stat-bar">
-        <div
+        <motion.div
           className={`stat-bar-fill ${statColorClass[statName]}`}
           style={{ width: `${percentage}%` }}
-        />
+          whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+        >
+          <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white" style={{ left: `-${percentage}%` }}>
+            {value}
+          </span>
+        </motion.div>
       </div>
     </div>
   );
