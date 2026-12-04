@@ -38,17 +38,20 @@ export const StatBar: React.FC<StatBarProps> = ({
   return (
     <div className="flex items-center gap-3 py-1">
       {/* Stat short label */}
-      <span className="w-8 text-xs font-bold text-surface-400 text-right uppercase">
-        {statLabelMap[statName] || label}
-      </span>
+      <span className="w-8 hud-label text-right">{statLabelMap[statName] || label}</span>
 
       {/* Stat value */}
-      <span className="w-10 text-sm font-bold text-white text-right">
-        {value}
-      </span>
+      <span className="w-9 hud-value text-right text-sm font-bold text-white">{value}</span>
 
       {/* Progress Bar Container */}
-      <div className="flex-1 stat-bar">
+      <div
+        className="flex-1 stat-bar"
+        role="meter"
+        aria-label={label}
+        aria-valuenow={value}
+        aria-valuemin={0}
+        aria-valuemax={maxVal}
+      >
         <div
           className={`stat-bar-fill ${statColorClass[statName]}`}
           style={{ width: `${percentage}%` }}

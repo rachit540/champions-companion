@@ -19,15 +19,28 @@ export const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-98';
-  
+  const baseClasses =
+    'inline-flex items-center justify-center gap-2 font-medium rounded-lg whitespace-nowrap select-none cursor-pointer ' +
+    'transition-all duration-200 active:translate-y-px ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950 ' +
+    'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0';
+
   const variantClasses = {
-    primary: 'bg-primary-600 hover:bg-primary-500 text-white shadow-md shadow-primary-900/30 border border-primary-500/20',
-    secondary: 'bg-surface-800 hover:bg-surface-700 text-surface-200 border border-surface-700/50',
-    accent: 'bg-accent-600 hover:bg-accent-500 text-surface-950 font-bold shadow-md shadow-accent-950/20 border border-accent-400/20',
-    danger: 'bg-danger-600 hover:bg-danger-500 text-white shadow-md shadow-danger-950/20 border border-danger-500/20',
-    ghost: 'bg-transparent hover:bg-surface-800 text-surface-400 hover:text-surface-200',
-    glass: 'bg-surface-900/40 backdrop-blur-md border border-surface-700/50 hover:bg-surface-800/60 text-surface-300 hover:text-white',
+    primary:
+      'bg-gradient-to-b from-primary-500 to-primary-600 text-white border border-primary-400/25 ' +
+      'shadow-md shadow-primary-950/40 hover:from-primary-400 hover:to-primary-500 hover:shadow-glow-primary',
+    secondary:
+      'bg-surface-800 text-surface-200 border border-surface-700 hover:bg-surface-700 hover:border-surface-600',
+    accent:
+      'bg-gradient-to-b from-accent-400 to-accent-600 text-surface-950 font-bold border border-accent-300/40 ' +
+      'shadow-md shadow-accent-950/30 hover:from-accent-300 hover:to-accent-500',
+    danger:
+      'bg-gradient-to-b from-danger-500 to-danger-600 text-white border border-danger-400/25 ' +
+      'shadow-md shadow-danger-950/30 hover:from-danger-400 hover:to-danger-500',
+    ghost: 'bg-transparent text-surface-400 hover:bg-surface-800 hover:text-surface-100',
+    glass:
+      'bg-surface-900/50 backdrop-blur-md border border-surface-700/70 text-surface-300 ' +
+      'hover:bg-surface-800/70 hover:text-white hover:border-surface-600',
   };
 
   const sizeClasses = {
@@ -44,7 +57,7 @@ export const Button: React.FC<ButtonProps> = ({
     >
       {isLoading && (
         <svg
-          className="animate-spin -ml-1 mr-2 h-4 w-4 text-current"
+          className="animate-spin h-4 w-4 text-current"
           fill="none"
           viewBox="0 0 24 24"
         >
@@ -63,9 +76,9 @@ export const Button: React.FC<ButtonProps> = ({
           />
         </svg>
       )}
-      {!isLoading && leftIcon && <span className="mr-2">{leftIcon}</span>}
+      {!isLoading && leftIcon && <span className="shrink-0">{leftIcon}</span>}
       {children}
-      {!isLoading && rightIcon && <span className="ml-2">{rightIcon}</span>}
+      {!isLoading && rightIcon && <span className="shrink-0">{rightIcon}</span>}
     </button>
   );
 };

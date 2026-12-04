@@ -207,44 +207,62 @@ body {
 
 /* ─── Stat Bars ──────────────────────────────────────────────── */
 .stat-bar {
-  @apply h-3 rounded-full overflow-hidden bg-surface-800;
+  @apply relative h-3 rounded-full overflow-hidden bg-surface-800;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+/* HUD segment ticks over the fill */
+.stat-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.32) 0 1px,
+    transparent 1px 8px
+  );
+  pointer-events: none;
 }
 
 .stat-bar-fill {
   @apply h-full rounded-full transition-all duration-700 ease-out;
+  box-shadow: 0 0 12px -3px var(--stat-color, transparent);
 }
 
 /* Stat-specific colors */
-.stat-hp { background: var(--color-stat-hp); }
-.stat-attack { background: var(--color-stat-attack); }
-.stat-defense { background: var(--color-stat-defense); }
-.stat-spatk { background: var(--color-stat-spatk); }
-.stat-spdef { background: var(--color-stat-spdef); }
-.stat-speed { background: var(--color-stat-speed); }
+.stat-hp { background: var(--color-stat-hp); --stat-color: var(--color-stat-hp); }
+.stat-attack { background: var(--color-stat-attack); --stat-color: var(--color-stat-attack); }
+.stat-defense { background: var(--color-stat-defense); --stat-color: var(--color-stat-defense); }
+.stat-spatk { background: var(--color-stat-spatk); --stat-color: var(--color-stat-spatk); }
+.stat-spdef { background: var(--color-stat-spdef); --stat-color: var(--color-stat-spdef); }
+.stat-speed { background: var(--color-stat-speed); --stat-color: var(--color-stat-speed); }
 
 /* ─── Type Badge ─────────────────────────────────────────────── */
 .type-badge {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white;
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-white;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--type-color, currentColor) 40%, transparent),
+    0 3px 14px -6px color-mix(in srgb, var(--type-color, currentColor) 90%, transparent);
 }
 
-.type-badge-normal { background: var(--color-type-normal); }
-.type-badge-fire { background: var(--color-type-fire); }
-.type-badge-water { background: var(--color-type-water); }
-.type-badge-electric { background: var(--color-type-electric); color: #1a1a2e; }
-.type-badge-grass { background: var(--color-type-grass); }
-.type-badge-ice { background: var(--color-type-ice); color: #1a1a2e; }
-.type-badge-fighting { background: var(--color-type-fighting); }
-.type-badge-poison { background: var(--color-type-poison); }
-.type-badge-ground { background: var(--color-type-ground); color: #1a1a2e; }
-.type-badge-flying { background: var(--color-type-flying); }
-.type-badge-psychic { background: var(--color-type-psychic); }
-.type-badge-bug { background: var(--color-type-bug); }
-.type-badge-rock { background: var(--color-type-rock); }
-.type-badge-ghost { background: var(--color-type-ghost); }
-.type-badge-dragon { background: var(--color-type-dragon); }
-.type-badge-dark { background: var(--color-type-dark); }
-.type-badge-steel { background: var(--color-type-steel); color: #1a1a2e; }
-.type-badge-fairy { background: var(--color-type-fairy); }
+.type-badge-normal { background: var(--color-type-normal); --type-color: var(--color-type-normal); }
+.type-badge-fire { background: var(--color-type-fire); --type-color: var(--color-type-fire); }
+.type-badge-water { background: var(--color-type-water); --type-color: var(--color-type-water); }
+.type-badge-electric { background: var(--color-type-electric); --type-color: var(--color-type-electric); color: #1a1a2e; }
+.type-badge-grass { background: var(--color-type-grass); --type-color: var(--color-type-grass); }
+.type-badge-ice { background: var(--color-type-ice); --type-color: var(--color-type-ice); color: #1a1a2e; }
+.type-badge-fighting { background: var(--color-type-fighting); --type-color: var(--color-type-fighting); }
+.type-badge-poison { background: var(--color-type-poison); --type-color: var(--color-type-poison); }
+.type-badge-ground { background: var(--color-type-ground); --type-color: var(--color-type-ground); color: #1a1a2e; }
+.type-badge-flying { background: var(--color-type-flying); --type-color: var(--color-type-flying); }
+.type-badge-psychic { background: var(--color-type-psychic); --type-color: var(--color-type-psychic); }
+.type-badge-bug { background: var(--color-type-bug); --type-color: var(--color-type-bug); }
+.type-badge-rock { background: var(--color-type-rock); --type-color: var(--color-type-rock); }
+.type-badge-ghost { background: var(--color-type-ghost); --type-color: var(--color-type-ghost); }
+.type-badge-dragon { background: var(--color-type-dragon); --type-color: var(--color-type-dragon); }
+.type-badge-dark { background: var(--color-type-dark); --type-color: var(--color-type-dark); }
+.type-badge-steel { background: var(--color-type-steel); --type-color: var(--color-type-steel); color: #1a1a2e; }
+.type-badge-fairy { background: var(--color-type-fairy); --type-color: var(--color-type-fairy); }
 
 /* ─── Effectiveness Colors ───────────────────────────────────── */
 .eff-super { @apply bg-success-500/20 text-success-500 border-success-500/30; }

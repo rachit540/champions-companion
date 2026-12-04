@@ -54,7 +54,7 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-surface-950/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-night-950/80 backdrop-blur-md"
             onClick={onClose}
           />
 
@@ -64,14 +64,22 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`w-full bg-surface-900 border border-surface-800/90 rounded-2xl shadow-2xl relative z-10 flex flex-col max-h-[90vh] overflow-hidden ${sizeClasses[size]}`}
+            className={`w-full bg-surface-900 border border-surface-800 rounded-xl relative z-10 flex flex-col max-h-[90vh] overflow-hidden ${sizeClasses[size]}`}
+            style={{ boxShadow: 'var(--shadow-card-hover)' }}
             role="dialog"
             aria-modal="true"
+            aria-label={title}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-surface-800/80">
-              <h3 className="text-lg font-bold text-white">{title}</h3>
-              <Button variant="ghost" size="sm" onClick={onClose} className="p-1 rounded-full text-surface-400 hover:text-white">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-surface-800">
+              <h3 className="text-lg font-bold text-white tracking-tight">{title}</h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClose}
+                className="p-1.5 rounded-md text-surface-400 hover:text-white"
+                aria-label="Close dialog"
+              >
                 <X size={18} />
               </Button>
             </div>
@@ -83,7 +91,7 @@ export const Modal: React.FC<ModalProps> = ({
 
             {/* Footer */}
             {footer && (
-              <div className="p-4 border-t border-surface-800/80 bg-surface-950/20 flex items-center justify-end gap-3">
+              <div className="px-5 py-4 border-t border-surface-800 bg-night-900/40 flex items-center justify-end gap-3">
                 {footer}
               </div>
             )}
