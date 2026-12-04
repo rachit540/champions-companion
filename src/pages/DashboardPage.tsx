@@ -74,12 +74,16 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="page-container space-y-8 animate-fade-in">
       {/* Welcome Banner Card */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-primary-900/60 via-surface-900 to-surface-950 border border-primary-500/10 p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 glow-primary">
-        <div className="space-y-3 max-w-xl">
-          <Badge variant="accent" className="font-extrabold px-3 py-1">
+      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-primary-900/50 via-night-900 to-night-950 border border-primary-500/15 p-8 shadow-card flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* HUD backdrop */}
+        <div className="absolute inset-0 hud-grid opacity-40 pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-transparent pointer-events-none" aria-hidden="true" />
+
+        <div className="relative space-y-3 max-w-xl">
+          <Badge variant="accent" className="font-extrabold">
             {meta.gameName} — Season 1
           </Badge>
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-[1.1]">
             Welcome to the ultimate Pokemon Champions Companion
           </h1>
           <p className="text-sm text-surface-400 leading-relaxed">
@@ -91,6 +95,7 @@ export const DashboardPage: React.FC = () => {
           size="lg" 
           leftIcon={<Plus size={18} />}
           onClick={handleCreateTeamClick}
+          className="relative shrink-0"
         >
           Create A Team
         </Button>
@@ -104,10 +109,10 @@ export const DashboardPage: React.FC = () => {
           { name: 'Legendary roster', val: legendaryMons, label: 'Restricted entries' },
           { name: 'Active Teams', val: teams.length, label: 'Stored locally' },
         ].map((stat, idx) => (
-          <Card key={idx} variant="glass" className="p-5 flex flex-col justify-between">
-            <span className="text-xs font-bold text-surface-400 uppercase tracking-wider">{stat.name}</span>
+          <Card key={idx} className="p-5 flex flex-col justify-between">
+            <span className="hud-label">{stat.name}</span>
             <div className="my-2 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold text-white">{stat.val}</span>
+              <span className="hud-value text-3xl font-extrabold text-white">{stat.val}</span>
               {idx === 0 && <span className="text-xs font-bold text-primary-400">/{meta.totalPokemon} total</span>}
               {idx === 1 && <span className="text-xs font-bold text-primary-400">/{meta.totalMegas} total</span>}
             </div>
@@ -117,16 +122,19 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Quick Action Navigation Grid */}
-      <div className="space-y-3">
-        <h2 className="text-lg font-bold text-white">Quick Access Panels</h2>
+      <div className="space-y-4">
+        <div className="section-header">
+          <h2 className="text-lg font-bold text-white tracking-tight">Quick Access Panels</h2>
+          <span className="hud-label">{quickLinks.length} modules</span>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {quickLinks.map((link) => (
             <div
               key={link.path}
               onClick={() => navigate(link.path)}
-              className={`p-6 rounded-2xl bg-gradient-to-br ${link.color} border border-surface-800/80 cursor-pointer group hover:scale-[1.01] hover:shadow-lg transition-all duration-300 flex items-start gap-5`}
+              className={`p-6 rounded-2xl bg-gradient-to-br ${link.color} border border-surface-800 cursor-pointer group hover:-translate-y-0.5 hover:shadow-card-hover transition-all duration-300 flex items-start gap-5`}
             >
-              <div className="p-3.5 rounded-xl bg-surface-950/80 border border-surface-800 text-white group-hover:text-primary-400 group-hover:scale-105 transition-all duration-300">
+              <div className="p-3.5 rounded-xl bg-night-950/80 border border-surface-800 text-white group-hover:text-primary-400 group-hover:scale-105 transition-all duration-300">
                 <link.icon size={22} />
               </div>
               <div className="space-y-1 flex-1">
@@ -142,9 +150,9 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Saved teams preview */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">Your Saved Teams</h2>
+      <div className="space-y-4">
+        <div className="section-header">
+          <h2 className="text-lg font-bold text-white tracking-tight">Your Saved Teams</h2>
           {teams.length > 0 && (
             <button 
               onClick={() => navigate('/team-builder')}
@@ -207,7 +215,7 @@ export const DashboardPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <Card className="p-8 text-center border-surface-850/60 bg-surface-950/20">
+          <Card className="p-8 text-center border-dashed">
             <Users className="mx-auto text-surface-600 mb-3 opacity-60" size={32} />
             <h3 className="font-bold text-white text-sm">No teams created yet</h3>
             <p className="text-xs text-surface-500 mt-1 max-w-sm mx-auto">
@@ -226,9 +234,12 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Backup & Restore */}
-      <div className="space-y-3">
-        <h2 className="text-lg font-bold text-white">Backup & Restore</h2>
-        <Card variant="glass" className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="space-y-4">
+        <div className="section-header">
+          <h2 className="text-lg font-bold text-white tracking-tight">Backup &amp; Restore</h2>
+          <span className="hud-label">Local JSON</span>
+        </div>
+        <Card className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm font-semibold text-white">Your Data</p>
             <p className="text-xs text-surface-400 leading-relaxed max-w-md">

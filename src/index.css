@@ -264,6 +264,11 @@ body {
 .type-badge-steel { background: var(--color-type-steel); --type-color: var(--color-type-steel); color: #1a1a2e; }
 .type-badge-fairy { background: var(--color-type-fairy); --type-color: var(--color-type-fairy); }
 
+/* Compact variant for dense grids and tables */
+.type-badge-sm {
+  @apply px-1.5 py-0.5 text-[9px];
+}
+
 /* ─── Effectiveness Colors ───────────────────────────────────── */
 .eff-super { @apply bg-success-500/20 text-success-500 border-success-500/30; }
 .eff-not-very { @apply bg-danger-500/20 text-danger-500 border-danger-500/30; }
@@ -295,7 +300,7 @@ body {
 }
 
 .page-title {
-  @apply text-3xl font-bold text-white mb-2;
+  @apply text-3xl font-bold text-white mb-2 tracking-tight;
 }
 
 .page-subtitle {

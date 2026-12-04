@@ -39,17 +39,17 @@ export const TypeChartPage: React.FC = () => {
     let base = 'w-9 h-9 text-[10px] font-bold text-center border transition-all duration-150 ';
     
     if (val === 2) {
-      base += 'bg-success-500/20 text-success-400 border-success-500/10 ';
+      base += 'bg-success-500/20 text-success-300 border-success-500/15 ';
     } else if (val === 0.5) {
-      base += 'bg-danger-500/20 text-danger-400 border-danger-500/10 ';
+      base += 'bg-danger-500/20 text-danger-300 border-danger-500/15 ';
     } else if (val === 0) {
-      base += 'bg-surface-950 text-surface-600 border-surface-950 ';
+      base += 'bg-night-950 text-surface-700 border-night-900 ';
     } else {
-      base += 'bg-surface-900/40 text-surface-400 border-surface-850/40 ';
+      base += 'bg-surface-900/40 text-surface-500 border-surface-850/40 ';
     }
 
     if (isHovered) {
-      base += 'brightness-125 ';
+      base += 'brightness-125 ring-1 ring-inset ring-hud-glow/40 ';
     }
     
     return base;
@@ -64,9 +64,9 @@ export const TypeChartPage: React.FC = () => {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Dual Type Matchup Calculator */}
-        <Card variant="glass" className="p-6 space-y-6 xl:col-span-1 h-fit glow-primary">
+        <Card className="p-6 space-y-6 xl:col-span-1 h-fit">
           <div className="space-y-1">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
               <Shield size={18} className="text-primary-500" />
               <span>Matchup Calculator</span>
             </h2>
@@ -76,22 +76,22 @@ export const TypeChartPage: React.FC = () => {
           {/* Selection Dropdowns */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-surface-400 uppercase">Primary Type</label>
+              <label className="hud-label">Primary Type</label>
               <select
                 value={defType1}
                 onChange={(e) => setDefType1(e.target.value as PokemonType)}
-                className="w-full bg-surface-950 border border-surface-800 rounded-xl px-3 py-2 text-xs text-surface-200 focus:outline-none"
+                className="w-full bg-surface-950 border border-surface-800 rounded-lg px-3 py-2 text-xs text-surface-200 focus:outline-none focus:border-primary-500/60"
               >
                 {ALL_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-surface-400 uppercase">Secondary Type</label>
+              <label className="hud-label">Secondary Type</label>
               <select
                 value={defType2}
                 onChange={(e) => setDefType2(e.target.value as any)}
-                className="w-full bg-surface-950 border border-surface-800 rounded-xl px-3 py-2 text-xs text-surface-200 focus:outline-none"
+                className="w-full bg-surface-950 border border-surface-800 rounded-lg px-3 py-2 text-xs text-surface-200 focus:outline-none focus:border-primary-500/60"
               >
                 <option value="None">None</option>
                 {ALL_TYPES.filter(t => t !== defType1).map(t => <option key={t} value={t}>{t}</option>)}
@@ -100,8 +100,8 @@ export const TypeChartPage: React.FC = () => {
           </div>
 
           {/* Calculator Output Displays */}
-          <div className="border-t border-surface-850/80 pt-4 space-y-4">
-            <div className="flex gap-2 justify-center py-2 bg-surface-950/40 rounded-xl border border-surface-850/50">
+          <div className="border-t border-surface-800 pt-4 space-y-4">
+            <div className="flex gap-2 justify-center py-3 hud-panel">
               <Badge type={defType1} />
               {defType2 !== 'None' && <Badge type={defType2} />}
             </div>
@@ -159,7 +159,7 @@ export const TypeChartPage: React.FC = () => {
         {/* 18x18 Type Matrix table grid */}
         <Card className="p-6 xl:col-span-2 overflow-x-auto flex flex-col justify-between">
           <div className="space-y-1 mb-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <h2 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
               <Grid size={18} className="text-primary-500" />
               <span>Interactive Roster Matrix</span>
             </h2>
@@ -170,7 +170,7 @@ export const TypeChartPage: React.FC = () => {
             {/* Headers row */}
             <div className="flex items-center">
               {/* Corner spacer */}
-              <div className="w-12 text-[10px] font-bold text-center text-surface-500 select-none">
+              <div className="w-12 hud-label text-center">
                 ATK\DEF
               </div>
               {ALL_TYPES.map((type) => (
@@ -219,7 +219,7 @@ export const TypeChartPage: React.FC = () => {
                       className={getCellClasses(atkType, defType)}
                       title={`${atkType} attacking ${defType}: ${getTypeEffectiveness(atkType, defType)}x`}
                     >
-                      <span className="leading-9">
+                      <span className="leading-9 hud-value">
                         {getTypeEffectiveness(atkType, defType) === 2 ? '2×' : ''}
                         {getTypeEffectiveness(atkType, defType) === 0.5 ? '½×' : ''}
                         {getTypeEffectiveness(atkType, defType) === 0 ? '0×' : ''}
@@ -236,7 +236,7 @@ export const TypeChartPage: React.FC = () => {
 
       {/* Offensive Effectiveness Info panel */}
       <Card className="p-6">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+        <h3 className="text-sm font-bold text-white tracking-tight mb-3 flex items-center gap-2">
           <Swords size={16} className="text-primary-500" />
           <span>Offensive Matchups: {defType1} Attacks</span>
         </h3>

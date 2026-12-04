@@ -19,7 +19,7 @@ import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { StatBar } from '../components/ui/StatBar';
-import { getDefensiveProfile, getTypeColor, calculateBST } from '../lib/type-calc';
+import { getDefensiveProfile, calculateBST } from '../lib/type-calc';
 import type { PokemonType, PokemonRole, Move } from '../types/pokemon';
 
 export const PokedexPage: React.FC = () => {
@@ -247,25 +247,29 @@ export const PokedexPage: React.FC = () => {
         {/* Pokemon Main Info Split Card */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Card 1: Artwork & Types info */}
-          <Card variant="glass" className="p-8 flex flex-col items-center justify-center relative glow-primary">
+          <Card className="p-8 flex flex-col items-center justify-center relative overflow-hidden">
+            <div
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(56,189,248,0.12),transparent_62%)] pointer-events-none"
+              aria-hidden="true"
+            />
             {p.isLegendary && (
               <div className="absolute top-4 left-4">
                 <Badge variant="accent">Legendary</Badge>
               </div>
             )}
-            <div className="absolute top-4 right-4 text-xs font-mono font-bold text-surface-500">
+            <div className="absolute top-4 right-4 hud-value text-xs font-bold text-surface-500">
               #{String(p.id).padStart(3, '0')}
             </div>
 
             <img
               src={activeForm.sprite}
               alt={activeForm.name}
-              className={`w-52 h-52 object-contain hover:scale-105 transition-all duration-300 drop-shadow-md my-4 ${activeForm.isMega ? 'animate-pulse drop-shadow-[0_0_20px_rgba(168,85,247,0.65)]' : ''}`}
+              className={`relative w-52 h-52 object-contain hover:scale-105 transition-all duration-300 drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)] my-4 ${activeForm.isMega ? 'animate-pulse drop-shadow-[0_0_20px_rgba(168,85,247,0.65)]' : ''}`}
             />
 
-            <h1 className="text-3xl font-extrabold text-white mb-2 text-center">{activeForm.name}</h1>
+            <h1 className="relative text-3xl font-extrabold tracking-tight text-white mb-2 text-center">{activeForm.name}</h1>
             
-            <div className="flex gap-2 my-2 justify-center">
+            <div className="relative flex gap-2 my-2 justify-center">
               {activeForm.types.map((t) => (
                 <Badge key={t} type={t} />
               ))}
@@ -311,7 +315,7 @@ export const PokedexPage: React.FC = () => {
           {/* Card 2: Stats & Matchups tabs */}
           <Card className="lg:col-span-2 flex flex-col">
             {/* Tabs */}
-            <div className="flex border-b border-surface-800/85">
+            <div className="flex border-b border-surface-800 bg-night-900/40 overflow-x-auto">
               {[
                 { id: 'stats', label: 'Stats & Defensive profile' },
                 { id: 'moves', label: 'Moves Database' },
@@ -321,10 +325,10 @@ export const PokedexPage: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`flex-1 py-3 text-xs font-bold transition-all duration-150 cursor-pointer ${
+                  className={`flex-1 whitespace-nowrap px-4 py-3 text-xs font-bold transition-all duration-150 cursor-pointer ${
                     activeTab === tab.id
-                      ? 'border-b-2 border-primary-500 text-primary-400 bg-surface-950/20'
-                      : 'text-surface-400 hover:text-surface-200 hover:bg-surface-950/10'
+                      ? 'border-b-2 border-hud-glow text-primary-300 bg-primary-500/5'
+                      : 'border-b-2 border-transparent text-surface-400 hover:text-surface-200 hover:bg-surface-900/60'
                   }`}
                 >
                   {tab.label}
@@ -350,9 +354,9 @@ export const PokedexPage: React.FC = () => {
                       <StatBar label="Sp. Def" value={activeForm.baseStats.spDef} statName="spDef" />
                       <StatBar label="Speed" value={activeForm.baseStats.speed} statName="speed" />
                     </div>
-                    <div className="flex justify-between items-center bg-surface-950/40 p-3 rounded-xl border border-surface-800/80">
-                      <span className="text-xs font-bold text-surface-400 uppercase">Base Stat Total (BST)</span>
-                      <span className="text-base font-extrabold text-primary-400">{bst}</span>
+                    <div className="flex justify-between items-center hud-panel px-3 py-2.5">
+                      <span className="hud-label">Base Stat Total</span>
+                      <span className="hud-value text-base font-extrabold text-primary-400">{bst}</span>
                     </div>
                   </div>
 
@@ -426,17 +430,12 @@ export const PokedexPage: React.FC = () => {
                         <tr key={move.name} className="hover:bg-surface-850/30 text-surface-200">
                           <td className="py-2.5 px-3 font-semibold text-white">{move.name}</td>
                           <td className="py-2.5 px-3">
-                            <span 
-                              className="px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase"
-                              style={{ backgroundColor: getTypeColor(move.type) }}
-                            >
-                              {move.type}
-                            </span>
+                            <Badge type={move.type} className="type-badge-sm" />
                           </td>
                           <td className="py-2.5 px-3">{move.category}</td>
-                          <td className="py-2.5 px-3 text-right">{move.power || '—'}</td>
-                          <td className="py-2.5 px-3 text-right">{move.accuracy ? `${move.accuracy}%` : '—'}</td>
-                          <td className="py-2.5 px-3 text-right">{move.pp}</td>
+                          <td className="py-2.5 px-3 text-right hud-value">{move.power || '—'}</td>
+                          <td className="py-2.5 px-3 text-right hud-value">{move.accuracy ? `${move.accuracy}%` : '—'}</td>
+                          <td className="py-2.5 px-3 text-right hud-value">{move.pp}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -553,7 +552,7 @@ export const PokedexPage: React.FC = () => {
         <Card className="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-slide-down">
           {/* Search query */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-surface-400 uppercase">Search</label>
+            <label className="hud-label">Search</label>
             <div className="flex items-center bg-surface-950 border border-surface-800 rounded-xl px-3 py-1.5">
               <Search size={14} className="text-surface-500 mr-2" />
               <input
@@ -568,7 +567,7 @@ export const PokedexPage: React.FC = () => {
 
           {/* Type filter */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-surface-400 uppercase">Type</label>
+            <label className="hud-label">Type</label>
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
@@ -580,7 +579,7 @@ export const PokedexPage: React.FC = () => {
 
           {/* Role filter */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-surface-400 uppercase">Role</label>
+            <label className="hud-label">Role</label>
             <select
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
@@ -592,7 +591,7 @@ export const PokedexPage: React.FC = () => {
 
           {/* Gen filter */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-surface-400 uppercase">Gen</label>
+            <label className="hud-label">Gen</label>
             <select
               value={selectedGen}
               onChange={(e) => setSelectedGen(e.target.value)}
@@ -604,7 +603,7 @@ export const PokedexPage: React.FC = () => {
 
           {/* Class filter */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-surface-400 uppercase">Class</label>
+            <label className="hud-label">Class</label>
             <select
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
@@ -619,7 +618,7 @@ export const PokedexPage: React.FC = () => {
 
           {/* Sort selection */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-surface-400 uppercase">Sort By</label>
+            <label className="hud-label">Sort By</label>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -648,35 +647,30 @@ export const PokedexPage: React.FC = () => {
                   key={p.id}
                   hoverable
                   onClick={() => setSearchParams({ id: String(p.id) })}
-                  className="p-4 flex flex-col justify-between items-center text-center cursor-pointer border-surface-800/80 hover:border-primary-500/20"
+                  className="p-4 flex flex-col justify-between items-center text-center cursor-pointer group"
                 >
                   <div className="w-full flex justify-between items-center mb-1">
-                    <span className="text-[10px] font-bold font-mono text-surface-500">#{String(p.id).padStart(3, '0')}</span>
+                    <span className="hud-value text-[10px] font-bold text-surface-500">#{String(p.id).padStart(3, '0')}</span>
                     {isFav && <Heart size={12} className="fill-red-500 text-red-500" />}
                   </div>
                   
                   <img
                     src={p.sprite}
                     alt={p.name}
-                    className="w-24 h-24 object-contain my-3 hover:scale-105 transition-transform duration-300 drop-shadow"
+                    loading="lazy"
+                    className="w-24 h-24 object-contain my-3 group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_6px_16px_rgba(0,0,0,0.55)]"
                   />
                   
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <h3 className="font-bold text-white text-xs truncate max-w-[120px]">{p.name}</h3>
-                    <div className="flex gap-1 justify-center">
+                    <div className="flex gap-1 justify-center flex-wrap">
                       {p.types.map((t) => (
-                        <div 
-                          key={t}
-                          className="px-1.5 py-0.2 rounded text-[8px] font-bold text-white uppercase"
-                          style={{ backgroundColor: getTypeColor(t) }}
-                        >
-                          {t}
-                        </div>
+                        <Badge key={t} type={t} className="type-badge-sm" />
                       ))}
                     </div>
                   </div>
 
-                  <span className="text-[9px] text-surface-500 mt-2">BST: {bst} | Spe: {p.baseStats.speed}</span>
+                  <span className="hud-value text-[9px] text-surface-500 mt-2">BST {bst} · SPE {p.baseStats.speed}</span>
                 </Card>
               );
             })}
@@ -718,23 +712,17 @@ export const PokedexPage: React.FC = () => {
                       <td className="py-3 px-4">
                         <div className="flex gap-1">
                           {p.types.map(t => (
-                            <span 
-                              key={t}
-                              className="px-1.5 py-0.2 rounded text-[8px] font-bold text-white uppercase"
-                              style={{ backgroundColor: getTypeColor(t) }}
-                            >
-                              {t}
-                            </span>
+                            <Badge key={t} type={t} className="type-badge-sm" />
                           ))}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-center font-bold text-primary-400">{bst}</td>
-                      <td className="py-3 px-4 text-center">{p.baseStats.hp}</td>
-                      <td className="py-3 px-4 text-center">{p.baseStats.attack}</td>
-                      <td className="py-3 px-4 text-center">{p.baseStats.defense}</td>
-                      <td className="py-3 px-4 text-center">{p.baseStats.spAtk}</td>
-                      <td className="py-3 px-4 text-center">{p.baseStats.spDef}</td>
-                      <td className="py-3 px-4 text-center">{p.baseStats.speed}</td>
+                      <td className="py-3 px-4 text-center font-bold text-primary-400 hud-value">{bst}</td>
+                      <td className="py-3 px-4 text-center hud-value">{p.baseStats.hp}</td>
+                      <td className="py-3 px-4 text-center hud-value">{p.baseStats.attack}</td>
+                      <td className="py-3 px-4 text-center hud-value">{p.baseStats.defense}</td>
+                      <td className="py-3 px-4 text-center hud-value">{p.baseStats.spAtk}</td>
+                      <td className="py-3 px-4 text-center hud-value">{p.baseStats.spDef}</td>
+                      <td className="py-3 px-4 text-center hud-value">{p.baseStats.speed}</td>
                     </tr>
                   );
                 })}
@@ -743,7 +731,7 @@ export const PokedexPage: React.FC = () => {
           </div>
         )
       ) : (
-        <Card className="p-12 text-center border-surface-850/60 bg-surface-950/20">
+        <Card className="p-12 text-center border-dashed">
           <BookOpen className="mx-auto text-surface-600 mb-3 opacity-60" size={36} />
           <h3 className="font-bold text-white">No results found</h3>
           <p className="text-xs text-surface-500 mt-1">
