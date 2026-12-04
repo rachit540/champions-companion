@@ -461,14 +461,14 @@ export const BattleTimePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Active Team list */}
           <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-lg font-bold text-white">Choose Your Team</h2>
+            <div className="section-header"><h2 className="text-lg font-bold text-white tracking-tight">Choose Your Team</h2><span className="hud-label">Select to load</span></div>
             
             {teams.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {teams.map((team) => (
                   <Card 
                     key={team.id}
-                    variant="glass"
+                    variant="default"
                     hoverable
                     className="p-5 flex flex-col justify-between cursor-pointer border-surface-800 hover:border-primary-500/30"
                     onClick={() => startBattle(team.id)}
@@ -490,7 +490,7 @@ export const BattleTimePage: React.FC = () => {
                         {team.slots.map((slot, index) => (
                           <div 
                             key={index}
-                            className="w-10 h-10 rounded-lg bg-surface-950/50 border border-surface-800/60 overflow-hidden flex items-center justify-center"
+                            className="w-10 h-10 rounded-lg bg-night-900/70 border border-surface-800 overflow-hidden flex items-center justify-center"
                           >
                             {slot.pokemon ? (
                               <img 
@@ -518,7 +518,7 @@ export const BattleTimePage: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <Card className="p-8 text-center border-surface-800 bg-surface-950/20">
+              <Card className="p-8 text-center border-dashed">
                 <ShieldAlert className="mx-auto text-surface-500 mb-3 opacity-60" size={32} />
                 <h3 className="font-bold text-white text-sm">No saved teams available</h3>
                 <p className="text-xs text-surface-500 mt-1 max-w-sm mx-auto">
@@ -548,7 +548,7 @@ export const BattleTimePage: React.FC = () => {
             {history.length > 0 ? (
               <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1">
                 {history.map((session) => (
-                  <Card key={session.id} variant="glass" className="p-4 space-y-3 border-surface-850/80">
+                  <Card key={session.id} variant="default" className="p-4 space-y-3 border-surface-800/80">
                     <div className="flex justify-between items-start gap-2">
                       <div className="flex items-center gap-2">
                         {session.review?.result === 'win' ? (
@@ -571,7 +571,7 @@ export const BattleTimePage: React.FC = () => {
 
                     <div className="space-y-2 text-xs">
                       {session.review && (
-                        <div className="grid grid-cols-2 gap-2 bg-surface-950/40 p-2 rounded-lg border border-surface-850/40">
+                        <div className="grid grid-cols-2 gap-2 bg-night-900/70 p-2 rounded-lg border border-surface-800/60">
                           <div>
                             <span className="text-surface-500 text-[10px] block">MVP</span>
                             <span className="text-white font-bold">{session.review.mvp}</span>
@@ -593,7 +593,7 @@ export const BattleTimePage: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <Card className="p-6 text-center border-surface-850/50 bg-surface-950/20">
+              <Card className="p-6 text-center border-surface-800/50 bg-surface-950/20">
                 <Clock className="mx-auto text-surface-600 mb-2 opacity-50" size={24} />
                 <p className="text-xs text-surface-500">No past battle records saved.</p>
               </Card>
@@ -608,16 +608,22 @@ export const BattleTimePage: React.FC = () => {
   return (
     <div className="page-container space-y-6 animate-fade-in">
       {/* Active Battle Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-surface-800/80 pb-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-surface-800 pb-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="accent" className="font-extrabold text-[10px] uppercase">LIVE BATTLE ACTIVE</Badge>
-            <span className="text-xs text-surface-400">
-              Started: {new Date(activeSession.startedAt).toLocaleTimeString()}
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-2 py-0.5">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-500" />
+              </span>
+              <span className="hud-label text-rose-300">Live battle</span>
+            </span>
+            <span className="hud-label">
+              Started <span className="hud-value text-surface-300">{new Date(activeSession.startedAt).toLocaleTimeString()}</span>
             </span>
           </div>
-          <h1 className="text-2xl font-extrabold text-white flex items-center gap-2.5">
-            <Swords className="text-rose-500 animate-pulse" size={24} />
+          <h1 className="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+            <Swords className="text-rose-500" size={24} />
             <span>{activeTeam?.name} vs. Opponent</span>
           </h1>
         </div>
@@ -643,7 +649,7 @@ export const BattleTimePage: React.FC = () => {
       </div>
 
       {/* Controls for Voice & Screen Share */}
-      <div className="flex flex-wrap items-center gap-3 bg-surface-900/40 p-4 rounded-2xl border border-surface-850/60 shadow-lg">
+      <div className="flex flex-wrap items-center gap-3 bg-night-900/60 p-4 rounded-2xl border border-surface-800 shadow-lg">
         <div className="flex items-center gap-3">
           <button
             onClick={() => {
@@ -659,7 +665,7 @@ export const BattleTimePage: React.FC = () => {
             className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
               voiceEnabled
                 ? 'bg-primary-500/10 text-primary-400 border-primary-500/40'
-                : 'bg-surface-950 text-surface-400 border-surface-850 hover:border-surface-800'
+                : 'bg-night-900/70 text-surface-400 border-surface-800 hover:border-surface-700'
             }`}
           >
             {voiceEnabled ? <Volume2 size={14} className="text-primary-400" /> : <VolumeX size={14} />}
@@ -676,7 +682,7 @@ export const BattleTimePage: React.FC = () => {
             <select
               value={selectedVoice}
               onChange={(e) => setSelectedVoice(e.target.value)}
-              className="bg-surface-950 border border-surface-850 rounded-xl px-2.5 py-1 text-xs text-surface-300 focus:outline-none focus:border-primary-500/50 cursor-pointer"
+              className="bg-surface-950 border border-surface-800 rounded-xl px-2.5 py-1 text-xs text-surface-300 focus:outline-none focus:border-primary-500/50 cursor-pointer"
             >
               {voices.map(v => (
                 <option key={v.name} value={v.name}>{v.name.replace(/Microsoft|Google/g, '').trim()} ({v.lang})</option>
@@ -691,7 +697,7 @@ export const BattleTimePage: React.FC = () => {
             className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
               isScreenSharing
                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/40'
-                : 'bg-surface-950 text-surface-400 border-surface-850 hover:border-surface-800'
+                : 'bg-night-900/70 text-surface-400 border-surface-800 hover:border-surface-700'
             }`}
           >
             <span>Screen Share: {isScreenSharing ? 'Active' : 'Off'}</span>
@@ -699,7 +705,7 @@ export const BattleTimePage: React.FC = () => {
           {isScreenSharing && (
             <button
               onClick={() => setIsCompactMode(!isCompactMode)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-surface-850 bg-surface-950 text-surface-400 hover:border-surface-800 text-xs font-bold cursor-pointer transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-surface-800 bg-surface-950 text-surface-400 hover:border-surface-800 text-xs font-bold cursor-pointer transition-all"
             >
               {isCompactMode ? <Maximize2 size={12} /> : <Minimize2 size={12} />}
               <span>{isCompactMode ? 'Side-by-Side View' : 'Hide Stream'}</span>
@@ -711,9 +717,9 @@ export const BattleTimePage: React.FC = () => {
       <div className={`grid grid-cols-1 ${isScreenSharing && !isCompactMode ? 'lg:grid-cols-12' : ''} gap-6`}>
         {isScreenSharing && !isCompactMode && (
           <div className="lg:col-span-5 xl:col-span-6 space-y-4">
-            <Card variant="glass" className="p-3 border-surface-800 bg-surface-950/20 sticky top-4">
+            <Card className="p-3 border-surface-800 bg-surface-950/20 sticky top-4">
               <div className="flex justify-between items-center mb-2 px-1">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Live BlueStacks Stream</span>
+                <span className="hud-label block">Live BlueStacks Stream</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               </div>
               <ScreenSharePanel />
@@ -723,19 +729,24 @@ export const BattleTimePage: React.FC = () => {
 
         <div className={`${isScreenSharing && !isCompactMode ? 'lg:col-span-7 xl:col-span-6' : ''} space-y-6`}>
           {/* Live Field Board */}
-          <Card variant="glass" className="border-accent-500/30 p-4 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <MonitorPlay className="text-accent-400" size={18} />
+          <Card className="p-0 overflow-hidden border-accent-500/25">
+            <div className="flex items-center justify-between gap-3 border-b border-surface-800 bg-night-950/60 px-4 py-3">
+              <h2 className="text-sm font-extrabold tracking-tight text-white flex items-center gap-2">
+                <MonitorPlay className="text-accent-400" size={16} />
                 Live Board State
               </h2>
-              <span className="text-xs text-surface-400 font-medium">Tap to toggle: Field / Bench</span>
+              <span className="hud-label">Tap to toggle · field / bench</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4">
               {/* My Team */}
               <div className="space-y-3">
-                <h3 className="text-sm font-semibold text-surface-300">My Squad (Bring 4)</h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="hud-label text-surface-300">My Squad</h3>
+                  <span className="hud-value text-[10px] text-surface-500">
+                    {recommendedBring4.filter(p => (myFieldState[p.id] || 'bench') === 'field').length}/4 FIELD
+                  </span>
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   {recommendedBring4.map(p => {
                     const status = myFieldState[p.id] || 'bench';
@@ -744,15 +755,15 @@ export const BattleTimePage: React.FC = () => {
                         key={p.id}
                         onClick={() => toggleFieldState(p.id, true)}
                         className={`relative cursor-pointer rounded-lg border p-2 flex items-center gap-2 transition-all ${
-                          status === 'field' ? 'border-accent-500 bg-accent-500/20 shadow-[0_0_15px_rgba(var(--color-accent-500),0.3)]' :
+                          status === 'field' ? 'border-accent-500 bg-accent-500/15 shadow-[0_0_16px_-4px_rgba(45,212,191,0.6)]' :
                           status === 'fainted' ? 'border-danger-500/50 bg-danger-500/10 grayscale opacity-60' :
-                          'border-surface-700 bg-surface-800/50 hover:bg-surface-700'
+                          'border-surface-800 bg-night-900/70 hover:border-surface-700 hover:bg-surface-800/60'
                         }`}
                       >
                         <img src={p.sprite} alt={p.name} className="w-8 h-8 object-contain" />
-                        <div className="flex flex-col">
+                        <div className="flex flex-col min-w-0">
                           <span className="text-xs font-bold text-white leading-tight line-clamp-1">{p.name}</span>
-                          <span className={`text-[9px] uppercase font-bold ${
+                          <span className={`hud-label ${
                             status === 'field' ? 'text-accent-400' :
                             status === 'fainted' ? 'text-danger-400' : 'text-surface-500'
                           }`}>{status}</span>
@@ -773,7 +784,12 @@ export const BattleTimePage: React.FC = () => {
 
               {/* Opponent Team */}
               <div className="space-y-3">
-                <h3 className="text-sm font-semibold text-surface-300">Opponent Team</h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="hud-label text-surface-300">Opponent</h3>
+                  <span className="hud-value text-[10px] text-surface-500">
+                    {(activeSession?.opponentTeam.filter(Boolean) || []).filter(p => (oppFieldState[p!.id] || 'bench') === 'field').length} FIELD
+                  </span>
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   {activeSession?.opponentTeam.filter(p => p !== null).map(p => {
                     const status = oppFieldState[p!.id] || 'bench';
@@ -782,15 +798,15 @@ export const BattleTimePage: React.FC = () => {
                         key={p!.id}
                         onClick={() => toggleFieldState(p!.id, false)}
                         className={`relative cursor-pointer rounded-lg border p-2 flex items-center gap-2 transition-all ${
-                          status === 'field' ? 'border-rose-500 bg-rose-500/20 shadow-[0_0_15px_rgba(244,63,94,0.3)]' :
+                          status === 'field' ? 'border-rose-500 bg-rose-500/15 shadow-[0_0_16px_-4px_rgba(244,63,94,0.6)]' :
                           status === 'fainted' ? 'border-surface-800 bg-surface-900 grayscale opacity-40' :
-                          'border-surface-700 bg-surface-800/50 hover:bg-surface-700'
+                          'border-surface-800 bg-night-900/70 hover:border-surface-700 hover:bg-surface-800/60'
                         }`}
                       >
                         <img src={p!.sprite} alt={p!.name} className="w-8 h-8 object-contain" />
-                        <div className="flex flex-col">
+                        <div className="flex flex-col min-w-0">
                           <span className="text-xs font-bold text-white leading-tight line-clamp-1">{p!.name}</span>
-                          <span className={`text-[9px] uppercase font-bold ${
+                          <span className={`hud-label ${
                             status === 'field' ? 'text-rose-400' :
                             status === 'fainted' ? 'text-surface-600' : 'text-surface-500'
                           }`}>{status}</span>
@@ -812,7 +828,7 @@ export const BattleTimePage: React.FC = () => {
           </Card>
 
           {/* Pre-Battle Checklist */}
-          <Card variant="glass" className="p-0 overflow-hidden">
+          <Card className="p-0 overflow-hidden">
         <button
           onClick={() => setShowChecklist(!showChecklist)}
           className="w-full flex items-center justify-between px-5 py-3 text-sm font-bold text-white hover:bg-surface-800/30 transition-colors cursor-pointer"
@@ -824,7 +840,15 @@ export const BattleTimePage: React.FC = () => {
               {Object.values(checklist).filter(Boolean).length}/{Object.keys(checklist).length}
             </Badge>
           </div>
-          <span className="text-xs text-surface-400">{showChecklist ? 'Hide' : 'Show'}</span>
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:block h-1 w-24 overflow-hidden rounded-full bg-surface-800">
+              <span
+                className="block h-full rounded-full bg-gradient-to-r from-primary-500 to-hud-glow transition-all duration-300"
+                style={{ width: `${(Object.values(checklist).filter(Boolean).length / Object.keys(checklist).length) * 100}%` }}
+              />
+            </span>
+            <span className="hud-label">{showChecklist ? 'Hide' : 'Show'}</span>
+          </div>
         </button>
         {showChecklist && (
           <div className="px-5 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -834,7 +858,7 @@ export const BattleTimePage: React.FC = () => {
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-all duration-150 text-xs ${
                   checked
                     ? 'bg-success-500/10 text-success-500 border border-success-500/20 line-through'
-                    : 'bg-surface-950/40 text-surface-300 border border-surface-850/40 hover:border-surface-700'
+                    : 'bg-night-900/70 text-surface-300 border border-surface-800/60 hover:border-surface-700'
                 }`}
               >
                 <input
@@ -852,16 +876,19 @@ export const BattleTimePage: React.FC = () => {
 
       {/* Opponent Input Grid */}
       <div className="space-y-3">
-        <h2 className="text-sm font-bold text-surface-400 uppercase tracking-wider">Opponent's Roster (Bring 6)</h2>
+        <div className="section-header">
+          <h2 className="text-sm font-bold text-white tracking-tight">Opponent&apos;s Roster</h2>
+          <span className="hud-label">Bring 6 · click a slot to set</span>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {activeSession.opponentTeam.map((pkmn, idx) => (
             <Card 
               key={idx}
-              variant="glass"
+              variant="default"
               className={`p-4 relative flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 min-h-36 ${
                 pkmn 
-                  ? 'border-surface-700/80 bg-surface-900/40 hover:border-primary-500/30' 
-                  : 'border-dashed border-surface-800 hover:border-surface-700 bg-surface-950/20'
+                  ? 'border-surface-800 hover:border-primary-500/40' 
+                  : 'border-dashed border-surface-800 hover:border-primary-500/40 bg-night-900/40'
               }`}
               onClick={() => {
                 setActiveOpponentIndex(idx);
@@ -883,11 +910,11 @@ export const BattleTimePage: React.FC = () => {
                   <img 
                     src={pkmn.sprite} 
                     alt={pkmn.name}
-                    className="w-16 h-16 object-contain mb-2"
+                    className="w-16 h-16 object-contain mb-2 drop-shadow-[0_6px_14px_rgba(0,0,0,0.5)]"
                   />
                   <span className="font-bold text-white text-xs truncate max-w-full block">{pkmn.name}</span>
                   
-                  <div className="flex gap-1 mt-1.5">
+                  <div className="flex gap-1 mt-2">
                     {pkmn.types.map(t => (
                       <span 
                         key={t}
@@ -901,7 +928,7 @@ export const BattleTimePage: React.FC = () => {
               ) : (
                 <div className="flex flex-col items-center gap-1.5 text-surface-500">
                   <Plus size={20} className="opacity-80" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider">Slot {idx + 1}</span>
+                  <span className="hud-label">Slot {idx + 1}</span>
                 </div>
               )}
             </Card>
@@ -910,7 +937,7 @@ export const BattleTimePage: React.FC = () => {
       </div>
 
       {activeOpponentsCount === 0 ? (
-        <Card className="p-12 text-center border-surface-850/60 bg-surface-950/20">
+        <Card className="p-12 text-center border-dashed">
           <HelpCircle className="mx-auto text-surface-600 mb-3 opacity-60" size={36} />
           <h3 className="font-bold text-white text-sm">Add Opposing Pokémon</h3>
           <p className="text-xs text-surface-500 mt-1 max-w-md mx-auto">
@@ -923,31 +950,37 @@ export const BattleTimePage: React.FC = () => {
           <div className="xl:col-span-3 space-y-6">
             
             {/* Live Battle Coach: Action Plan */}
-            <Card variant="glass" className="p-6 border-primary-500/20 bg-gradient-to-r from-primary-950/20 to-accent-950/20 space-y-6 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary-500/10 rounded-full blur-3xl pointer-events-none" />
-              
-              <div className="flex justify-between items-center border-b border-surface-850/80 pb-3">
-                <div>
-                  <h3 className="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
-                    <Swords className="text-primary-400 animate-pulse" size={16} />
-                    <span>Live Battle Coach: Action Plan</span>
+            <Card className="p-0 border-primary-500/25 overflow-hidden relative">
+              <div className="absolute inset-0 hud-grid opacity-40 pointer-events-none" aria-hidden="true" />
+              <div className="absolute -top-16 right-0 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+
+              <div className="relative flex items-center justify-between gap-3 border-b border-surface-800 bg-night-950/60 px-6 py-4">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-extrabold tracking-tight text-white flex items-center gap-2">
+                    <Swords className="text-primary-400" size={16} />
+                    <span>Live Battle Coach</span>
+                    <span className="hud-label text-primary-400/80">Action Plan</span>
                   </h3>
-                  <p className="text-[10px] text-surface-400 mt-0.5">Instant pick guidance and turn 1 strategy.</p>
+                  <p className="text-[11px] text-surface-500 mt-0.5">Instant pick guidance and turn 1 strategy.</p>
                 </div>
-                <Badge variant="primary" className="text-[9px] font-black uppercase px-2 py-0.5 tracking-wider">
-                  Live Helper Active
-                </Badge>
+                <span className="flex shrink-0 items-center gap-2 rounded-full border border-hud-glow/30 bg-hud-glow/10 px-2.5 py-1">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hud-glow opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-hud-glow" />
+                  </span>
+                  <span className="hud-label text-hud-glow">Live</span>
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
                 {/* Left: Pick Recommendations */}
                 <div className="space-y-4">
                   {/* Bring 4 Recommendation */}
                   <div className="space-y-2">
-                    <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">1. Bring These 4 Pokémon</span>
+                    <div className="flex items-baseline gap-2"><span className="hud-value text-[10px] font-bold text-primary-400/70">01</span><span className="hud-label">Bring These 4</span></div>
                     <div className="flex gap-2">
                       {recommendedBring4.map((p, pIdx) => (
-                        <div key={pIdx} className="flex-1 p-2 rounded-xl bg-surface-950/40 border border-surface-850/60 flex flex-col items-center justify-center text-center">
+                        <div key={pIdx} className="flex-1 p-2 rounded-xl bg-night-900/70 border border-surface-800 flex flex-col items-center justify-center text-center">
                           <img src={p.sprite} alt={p.name} className="w-10 h-10 object-contain" />
                           <span className="text-[9px] font-bold text-white truncate max-w-full block mt-1">{p.name}</span>
                         </div>
@@ -957,7 +990,7 @@ export const BattleTimePage: React.FC = () => {
 
                   {/* Leads Recommendation */}
                   <div className="space-y-2">
-                    <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">2. Suggested Opening Leads</span>
+                    <div className="flex items-baseline gap-2"><span className="hud-value text-[10px] font-bold text-primary-400/70">02</span><span className="hud-label">Opening Leads</span></div>
                     <div className="flex gap-3">
                       {recommendedLeads.map((p, pIdx) => (
                         <div key={pIdx} className="flex-1 flex items-center gap-3 bg-primary-950/20 border border-primary-500/10 p-3 rounded-xl">
@@ -976,10 +1009,10 @@ export const BattleTimePage: React.FC = () => {
                 <div className="space-y-4">
                   {/* Suggested Turn 1 Plays */}
                   <div className="space-y-2">
-                    <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">3. Suggested Turn 1 Plays</span>
+                    <div className="flex items-baseline gap-2"><span className="hud-value text-[10px] font-bold text-primary-400/70">03</span><span className="hud-label">Turn 1 Plays</span></div>
                     <div className="space-y-2">
                       {currentTurnPlays.map((item, idx) => (
-                        <div key={idx} className="p-2.5 rounded-lg bg-surface-950/40 border border-surface-850/40 text-[10px] leading-relaxed text-surface-300">
+                        <div key={idx} className="rounded-lg border border-surface-800 border-l-2 border-l-hud-glow/60 bg-night-900/70 p-2.5 text-[11px] leading-relaxed text-surface-300">
                           <span className="font-bold text-white mr-1.5">{item.pokemon.name}:</span>
                           {item.play}
                         </div>
@@ -990,19 +1023,19 @@ export const BattleTimePage: React.FC = () => {
                   {/* Opponent Strategy Prediction */}
                   {opponentStrategy && (
                     <div className="space-y-2">
-                      <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">4. Opponent Likely Strategy</span>
-                      <div className="p-3 rounded-lg bg-danger-950/10 border border-danger-500/10 space-y-2.5">
+                      <div className="flex items-baseline gap-2"><span className="hud-value text-[10px] font-bold text-primary-400/70">04</span><span className="hud-label">Opponent Strategy</span></div>
+                      <div className="rounded-lg border border-danger-500/20 border-l-2 border-l-danger-500/70 bg-danger-950/15 p-3 space-y-2.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] text-surface-400">Likely Leads:</span>
+                          <span className="hud-label">Likely Leads</span>
                           <div className="flex gap-1.5">
                             {opponentStrategy.leads.map((l, lIdx) => (
-                              <span key={lIdx} className="text-[10px] font-bold text-danger-400 uppercase bg-danger-950/20 px-2 py-0.5 rounded border border-danger-900/30">
+                              <span key={lIdx} className="text-[10px] font-bold text-danger-300 uppercase bg-danger-950/30 px-2 py-0.5 rounded border border-danger-900/40">
                                 {l.pokemon.name}
                               </span>
                             ))}
                           </div>
                         </div>
-                        <ul className="text-[10px] leading-relaxed text-surface-300 space-y-1.5 list-disc list-inside">
+                        <ul className="text-[11px] leading-relaxed text-surface-300 space-y-1.5 list-disc list-inside">
                           {opponentStrategy.strategyPoints.map((pt, pIdx) => (
                             <li key={pIdx}>{pt}</li>
                           ))}
@@ -1017,23 +1050,23 @@ export const BattleTimePage: React.FC = () => {
             {/* Quick Summary / Archetypes / Lead Recommendations */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Archetypes Card */}
-              <Card variant="glass" className="p-5 space-y-4">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Archetype Detection</span>
+              <Card className="p-5 space-y-4">
+                <span className="hud-label block">Archetype Detection</span>
                 {analysis?.archetypes && analysis.archetypes.length > 0 ? (
                   <div className="space-y-3">
                     {analysis.archetypes.map((arch, idx) => (
                       <div key={idx} className="space-y-1">
                         <div className="flex justify-between items-baseline text-xs">
                           <span className="font-bold text-white">{arch.archetype}</span>
-                          <span className="text-primary-400 font-extrabold">{arch.confidence}%</span>
+                          <span className="hud-value text-primary-400 font-extrabold">{arch.confidence}%</span>
                         </div>
-                        <div className="h-1 w-full bg-surface-950 rounded-full overflow-hidden">
+                        <div className="h-1 w-full bg-surface-800 rounded-full overflow-hidden">
                           <div 
-                            className="h-full bg-primary-500 rounded-full" 
+                            className="h-full rounded-full bg-gradient-to-r from-primary-600 to-hud-glow" 
                             style={{ width: `${arch.confidence}%` }}
                           />
                         </div>
-                        <span className="text-[9px] text-surface-500 block leading-relaxed">{arch.reasons[0]}</span>
+                        <span className="text-[10px] text-surface-500 block leading-relaxed">{arch.reasons[0]}</span>
                       </div>
                     ))}
                   </div>
@@ -1043,12 +1076,12 @@ export const BattleTimePage: React.FC = () => {
               </Card>
 
               {/* My Recommended Leads Card */}
-              <Card variant="glass" className="p-5 space-y-4">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Recommended My Leads</span>
+              <Card className="p-5 space-y-4">
+                <span className="hud-label block">Recommended My Leads</span>
                 {analysis?.myLeads && analysis.myLeads.length > 0 ? (
                   <div className="space-y-3">
                     {analysis.myLeads.map((lead, idx) => (
-                      <div key={idx} className="flex items-center gap-3 bg-surface-950/40 p-2 rounded-xl border border-surface-850/40">
+                      <div key={idx} className="flex items-center gap-3 bg-night-900/70 p-2 rounded-xl border border-surface-800/60">
                         <div className="w-9 h-9 rounded-lg bg-surface-900 border border-surface-800 flex items-center justify-center shrink-0">
                           <img src={lead.pokemon.sprite} alt={lead.pokemon.name} className="w-8 h-8 object-contain" />
                         </div>
@@ -1076,12 +1109,12 @@ export const BattleTimePage: React.FC = () => {
               </Card>
 
               {/* Opponent Predicted Leads Card */}
-              <Card variant="glass" className="p-5 space-y-4">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Opponent Leads Prediction</span>
+              <Card className="p-5 space-y-4">
+                <span className="hud-label block">Opponent Leads Prediction</span>
                 {analysis?.opponentLeads && analysis.opponentLeads.length > 0 ? (
                   <div className="space-y-3">
                     {analysis.opponentLeads.map((lead, idx) => (
-                      <div key={idx} className="flex items-center gap-3 bg-surface-950/40 p-2 rounded-xl border border-surface-850/40">
+                      <div key={idx} className="flex items-center gap-3 bg-night-900/70 p-2 rounded-xl border border-surface-800/60">
                         <div className="w-9 h-9 rounded-lg bg-surface-900 border border-surface-800 flex items-center justify-center shrink-0">
                           <img src={lead.pokemon.sprite} alt={lead.pokemon.name} className="w-8 h-8 object-contain" />
                         </div>
@@ -1104,21 +1137,24 @@ export const BattleTimePage: React.FC = () => {
             {/* Alerts / Threat scanner Banner */}
             {analysis?.alerts && analysis.alerts.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Matchup Alerts</span>
+                <span className="hud-label block">Matchup Alerts</span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {analysis.alerts.map((alert, idx) => (
                     <div 
                       key={idx} 
-                      className={`flex items-start gap-3 p-3.5 rounded-xl border text-xs leading-relaxed ${
+                      className={`flex items-start gap-3 p-3.5 rounded-xl border border-l-2 text-xs leading-relaxed ${
                         alert.severity === 'critical'
-                          ? 'bg-danger-500/10 text-danger-400 border-danger-500/20'
+                          ? 'bg-danger-500/10 text-danger-300 border-danger-500/20 border-l-danger-500'
                           : alert.severity === 'warning'
-                          ? 'bg-warning-500/10 text-warning-400 border-warning-500/20'
-                          : 'bg-primary-500/10 text-primary-400 border-primary-500/20'
+                          ? 'bg-warning-500/10 text-warning-300 border-warning-500/20 border-l-warning-500'
+                          : 'bg-primary-500/10 text-primary-300 border-primary-500/20 border-l-primary-500'
                       }`}
                     >
                       <ShieldAlert size={16} className="shrink-0 mt-0.5" />
-                      <p className="font-medium">{alert.message}</p>
+                      <div className="min-w-0">
+                        <span className="hud-label block mb-0.5 opacity-80">{alert.severity}</span>
+                        <p className="font-medium">{alert.message}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -1128,13 +1164,13 @@ export const BattleTimePage: React.FC = () => {
             {/* Tactical Plans & Win Conditions */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Win Conditions & Sacrifice */}
-              <Card variant="glass" className="p-5 space-y-4">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Core Win Conditions</span>
+              <Card className="p-5 space-y-4">
+                <span className="hud-label block">Core Win Conditions</span>
                 
                 <div className="space-y-4 text-xs">
                   {/* My win condition */}
                   {analysis?.myWinCondition && (
-                    <div className="bg-surface-950/40 p-3 rounded-xl border border-surface-850/50 space-y-1.5">
+                    <div className="bg-night-900/70 p-3 rounded-xl border border-surface-800/50 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-success-400 font-bold uppercase text-[9px] tracking-wider block">My Sweep Condition</span>
                         <span className="font-extrabold text-white">{analysis.myWinCondition.pokemon}</span>
@@ -1148,7 +1184,7 @@ export const BattleTimePage: React.FC = () => {
 
                   {/* Opponent's win condition */}
                   {analysis?.opponentWinCondition && (
-                    <div className="bg-surface-950/40 p-3 rounded-xl border border-surface-850/50 space-y-1.5">
+                    <div className="bg-night-900/70 p-3 rounded-xl border border-surface-800/50 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-danger-400 font-bold uppercase text-[9px] tracking-wider block">Opponent Sweep Threat</span>
                         <span className="font-extrabold text-white">{analysis.opponentWinCondition.pokemon}</span>
@@ -1162,7 +1198,7 @@ export const BattleTimePage: React.FC = () => {
 
                   {/* Sacrifice Guide */}
                   {analysis?.sacrifice && (
-                    <div className="bg-surface-950/40 p-3 rounded-xl border border-surface-850/50 flex justify-between items-start gap-4">
+                    <div className="bg-night-900/70 p-3 rounded-xl border border-surface-800/50 flex justify-between items-start gap-4">
                       <div>
                         <span className="text-surface-500 font-bold uppercase text-[9px] tracking-wider block">Sacrifice Recommendation</span>
                         <span className="font-extrabold text-white mt-1 block">{analysis.sacrifice.pokemon}</span>
@@ -1175,14 +1211,14 @@ export const BattleTimePage: React.FC = () => {
               </Card>
 
               {/* Battle Plan timeline */}
-              <Card variant="glass" className="p-5 space-y-4">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Battle Plan Timeline</span>
+              <Card className="p-5 space-y-4">
+                <span className="hud-label block">Battle Plan Timeline</span>
                 {analysis?.plan ? (
                   <div className="space-y-4 text-xs">
                     {/* Early */}
                     <div className="relative pl-6 border-l border-surface-800">
-                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-primary-500" />
-                      <span className="text-[10px] font-extrabold text-primary-400 uppercase tracking-wider block mb-1">Early Game (Lead Phase)</span>
+                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-primary-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                      <span className="hud-label text-primary-400 block mb-1">Early game · lead phase</span>
                       <ul className="space-y-1 list-disc list-inside text-surface-400 text-[11px]">
                         {analysis.plan.earlyGame.map((s, i) => <li key={i}>{s}</li>)}
                       </ul>
@@ -1190,8 +1226,8 @@ export const BattleTimePage: React.FC = () => {
 
                     {/* Mid */}
                     <div className="relative pl-6 border-l border-surface-800">
-                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-accent-500" />
-                      <span className="text-[10px] font-extrabold text-accent-400 uppercase tracking-wider block mb-1">Mid Game (Scouting & Chip)</span>
+                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-accent-500 shadow-[0_0_10px_rgba(45,212,191,0.8)]" />
+                      <span className="hud-label text-accent-400 block mb-1">Mid game · scouting &amp; chip</span>
                       <ul className="space-y-1 list-disc list-inside text-surface-400 text-[11px]">
                         {analysis.plan.midGame.map((s, i) => <li key={i}>{s}</li>)}
                       </ul>
@@ -1199,8 +1235,8 @@ export const BattleTimePage: React.FC = () => {
 
                     {/* Late */}
                     <div className="relative pl-6">
-                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-success-500" />
-                      <span className="text-[10px] font-extrabold text-success-400 uppercase tracking-wider block mb-1">Late Game (Cleanup Sweep)</span>
+                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-success-500 shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
+                      <span className="hud-label text-success-400 block mb-1">Late game · cleanup sweep</span>
                       <ul className="space-y-1 list-disc list-inside text-surface-400 text-[11px]">
                         {analysis.plan.lateGame.map((s, i) => <li key={i}>{s}</li>)}
                       </ul>
@@ -1214,14 +1250,17 @@ export const BattleTimePage: React.FC = () => {
 
             {/* Roster predictions table / lists */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold text-surface-400 uppercase tracking-wider">Opponent Analysis & Switching Steps</h3>
+              <div className="section-header">
+                <h3 className="text-sm font-bold text-white tracking-tight">Opponent Analysis &amp; Switching Steps</h3>
+                <span className="hud-label">Threat scan</span>
+              </div>
               <div className="space-y-4">
                 {analysis?.opponentAnalysis.map((opp) => (
-                  <Card key={opp.pokemon.id} variant="glass" className="p-5 border-surface-800/80">
+                  <Card key={opp.pokemon.id} variant="default" className="p-5">
                     <div className="flex flex-col lg:flex-row gap-6 justify-between">
                       {/* Name, Set, and Threat badge */}
                       <div className="lg:w-1/3 flex gap-4">
-                        <div className="w-16 h-16 rounded-xl bg-surface-950/40 border border-surface-800 flex items-center justify-center shrink-0">
+                        <div className="w-16 h-16 rounded-xl bg-night-900/70 border border-surface-800 flex items-center justify-center shrink-0">
                           <img src={opp.pokemon.sprite} alt={opp.pokemon.name} className="w-12 h-12 object-contain" />
                         </div>
                         <div className="space-y-1 min-w-0">
@@ -1248,9 +1287,9 @@ export const BattleTimePage: React.FC = () => {
                       </div>
 
                       {/* Set Predictions */}
-                      <div className="lg:w-1/3 text-xs space-y-2 bg-surface-950/30 p-3 rounded-xl border border-surface-850/40">
-                        <div className="flex justify-between items-center border-b border-surface-850/50 pb-1.5">
-                          <span className="text-[10px] font-bold text-surface-400 uppercase">Competitive Set</span>
+                      <div className="lg:w-1/3 text-xs space-y-2 bg-surface-950/30 p-3 rounded-xl border border-surface-800/60">
+                        <div className="flex justify-between items-center border-b border-surface-800/50 pb-1.5">
+                          <span className="hud-label">Competitive Set</span>
                           <span className="text-[9px] font-semibold text-accent-400">Confidence: {opp.predictedSet.confidence}%</span>
                         </div>
                         
@@ -1279,7 +1318,7 @@ export const BattleTimePage: React.FC = () => {
 
                       {/* Switching Directions */}
                       <div className="lg:w-1/3 text-xs space-y-2.5">
-                        <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Recommended Switch-Ins</span>
+                        <span className="hud-label block">Recommended Switch-Ins</span>
                         
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between text-[11px] bg-success-500/10 border border-success-500/20 px-3 py-1.5 rounded-lg">
@@ -1287,7 +1326,7 @@ export const BattleTimePage: React.FC = () => {
                             <span className="font-extrabold text-white">{opp.bestSwitchIn}</span>
                           </div>
                           
-                          {opp.altSwitchIn && opp.altSwitchIn !== 'N/A' && opp.altSwitchIn !== opp.bestSwitchIn && (
+                          {opp.altSwitchIn && opp.altSwitchIn !== 'N/A' && !opp.altSwitchIn.startsWith('No ') && opp.altSwitchIn !== opp.bestSwitchIn && (
                             <div className="flex items-center justify-between text-[11px] bg-primary-500/10 border border-primary-500/20 px-3 py-1.5 rounded-lg">
                               <span className="font-semibold text-primary-400">Alternative Option</span>
                               <span className="font-bold text-white">{opp.altSwitchIn}</span>
@@ -1295,7 +1334,7 @@ export const BattleTimePage: React.FC = () => {
                           )}
 
                           {opp.riskySwitchIn && opp.riskySwitchIn !== 'N/A' && (
-                            <div className="flex items-center justify-between text-[11px] bg-surface-950 border border-surface-850 px-3 py-1.5 rounded-lg text-surface-500">
+                            <div className="flex items-center justify-between text-[11px] bg-surface-950 border border-surface-800 px-3 py-1.5 rounded-lg text-surface-500">
                               <span>Risky Pivot</span>
                               <span className="font-semibold text-surface-400">{opp.riskySwitchIn}</span>
                             </div>
@@ -1314,8 +1353,8 @@ export const BattleTimePage: React.FC = () => {
           {/* Notes Sidebar Column */}
           <div className="xl:col-span-1 space-y-6">
             {/* Live Battle Notes */}
-            <Card variant="glass" className="p-5 space-y-4 h-fit">
-              <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Live Battle Logs & Notes</span>
+            <Card className="p-5 space-y-4 h-fit">
+              <span className="hud-label block">Live Battle Logs & Notes</span>
               
               <form onSubmit={handleAddNote} className="space-y-3">
                 <textarea
@@ -1358,12 +1397,12 @@ export const BattleTimePage: React.FC = () => {
               </form>
 
               {/* List of notes */}
-              <div className="border-t border-surface-850/80 pt-4 space-y-3 max-h-[300px] overflow-y-auto pr-1">
+              <div className="border-t border-surface-800/80 pt-4 space-y-3 max-h-[300px] overflow-y-auto pr-1">
                 {activeSession.notes.length > 0 ? (
                   activeSession.notes.map((note) => (
                     <div 
                       key={note.id} 
-                      className="bg-surface-950/40 p-2.5 rounded-lg border border-surface-850/40 text-[11px] leading-relaxed relative group"
+                      className="bg-night-900/70 p-2.5 rounded-lg border border-surface-800/60 text-[11px] leading-relaxed relative group"
                     >
                       <div className="flex justify-between items-center mb-1">
                         <span className={`text-[8px] font-black uppercase px-1 rounded ${
@@ -1424,14 +1463,14 @@ export const BattleTimePage: React.FC = () => {
             </div>
 
             {pokemonSearch.trim().length === 0 && metaPokemon.length > 0 && (
-              <div className="space-y-2 border-b border-surface-850 pb-3">
-                <span className="text-[10px] font-bold text-surface-400 uppercase tracking-wider block">Popular Meta Picks</span>
+              <div className="space-y-2 border-b border-surface-800 pb-3">
+                <span className="hud-label block">Popular Meta Picks</span>
                 <div className="grid grid-cols-3 gap-2 max-h-[160px] overflow-y-auto pr-1">
                   {metaPokemon.map((pkmn) => (
                     <button
                       key={pkmn.id}
                       onClick={() => handleSelectOpponent(activeOpponentIndex, pkmn)}
-                      className="flex items-center gap-2 p-1.5 rounded-xl bg-surface-950/40 border border-surface-850 hover:bg-surface-900 hover:border-primary-500/30 cursor-pointer transition-all duration-150 text-left"
+                      className="flex items-center gap-2 p-1.5 rounded-xl bg-night-900/70 border border-surface-800 hover:bg-surface-900 hover:border-primary-500/30 cursor-pointer transition-all duration-150 text-left"
                     >
                       <img src={pkmn.sprite} alt={pkmn.name} className="w-8 h-8 object-contain shrink-0" />
                       <span className="font-bold text-white text-[10px] truncate">{pkmn.name}</span>
@@ -1446,7 +1485,7 @@ export const BattleTimePage: React.FC = () => {
                 <div
                   key={pkmn.id}
                   onClick={() => handleSelectOpponent(activeOpponentIndex, pkmn)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl bg-surface-950/40 border border-surface-850 hover:bg-surface-900 hover:border-primary-500/30 cursor-pointer transition-all duration-150"
+                  className="flex items-center gap-3 p-2.5 rounded-xl bg-night-900/70 border border-surface-800 hover:bg-surface-900 hover:border-primary-500/30 cursor-pointer transition-all duration-150"
                 >
                   <img src={pkmn.sprite} alt={pkmn.name} className="w-10 h-10 object-contain shrink-0" />
                   <div className="min-w-0">
@@ -1463,7 +1502,7 @@ export const BattleTimePage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex gap-2 pt-2 border-t border-surface-850/80">
+            <div className="flex gap-2 pt-2 border-t border-surface-800/80">
               <Button 
                 variant="secondary" 
                 size="sm"
@@ -1487,14 +1526,14 @@ export const BattleTimePage: React.FC = () => {
           <div className="space-y-4 text-xs">
             {/* Victory / Defeat Toggle */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-surface-400 uppercase block">Battle Outcome</label>
+              <label className="hud-label block">Battle Outcome</label>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={() => setReviewResult('win')}
                   className={`py-3 rounded-xl border text-center font-bold tracking-wide transition-all cursor-pointer ${
                     reviewResult === 'win'
-                      ? 'bg-success-500/10 text-success-400 border-success-500/40 glow-success'
-                      : 'bg-surface-950 text-surface-500 border-surface-850 hover:border-surface-800'
+                      ? 'bg-success-500/10 text-success-300 border-success-500/50 shadow-[0_0_24px_-6px_rgba(34,197,94,0.6)]'
+                      : 'bg-night-900/70 text-surface-500 border-surface-800 hover:border-surface-700'
                   }`}
                 >
                   VICTORY
@@ -1503,8 +1542,8 @@ export const BattleTimePage: React.FC = () => {
                   onClick={() => setReviewResult('loss')}
                   className={`py-3 rounded-xl border text-center font-bold tracking-wide transition-all cursor-pointer ${
                     reviewResult === 'loss'
-                      ? 'bg-danger-500/10 text-danger-400 border-danger-500/40 glow-danger'
-                      : 'bg-surface-950 text-surface-500 border-surface-850 hover:border-surface-800'
+                      ? 'bg-danger-500/10 text-danger-300 border-danger-500/50 shadow-[0_0_24px_-6px_rgba(244,63,94,0.6)]'
+                      : 'bg-night-900/70 text-surface-500 border-surface-800 hover:border-surface-700'
                   }`}
                 >
                   DEFEAT
@@ -1514,7 +1553,7 @@ export const BattleTimePage: React.FC = () => {
 
             {/* MVP Selection */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-surface-400 uppercase block">Battle MVP</label>
+              <label className="hud-label block">Battle MVP</label>
               <div className="grid grid-cols-3 gap-2">
                 {activeTeam.slots.filter(s => s.pokemon !== null).map((slot) => {
                   const name = slot.pokemon!.name;
@@ -1525,7 +1564,7 @@ export const BattleTimePage: React.FC = () => {
                       className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
                         reviewMvp === name
                           ? 'bg-primary-500/10 text-primary-400 border-primary-500/40'
-                          : 'bg-surface-950 text-surface-400 border-surface-850 hover:border-surface-800'
+                          : 'bg-night-900/70 text-surface-400 border-surface-800 hover:border-surface-700'
                       }`}
                     >
                       <img src={slot.pokemon!.sprite} alt={name} className="w-8 h-8 object-contain" />
@@ -1539,8 +1578,8 @@ export const BattleTimePage: React.FC = () => {
             {/* Score Slider */}
             <div className="space-y-1.5">
               <div className="flex justify-between items-baseline">
-                <label className="text-[10px] font-bold text-surface-400 uppercase">Performance Evaluation Score</label>
-                <span className="text-sm font-extrabold text-accent-400">{battleScore}/100</span>
+                <label className="hud-label">Performance Evaluation Score</label>
+                <span className="hud-value text-sm font-extrabold text-accent-400">{battleScore}/100</span>
               </div>
               <input
                 type="range"
@@ -1555,7 +1594,7 @@ export const BattleTimePage: React.FC = () => {
             {/* Textarea Mistake & Play */}
             <div className="space-y-3 pt-2">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-surface-400 uppercase block">Biggest Mistake / Exposure</label>
+                <label className="hud-label block">Biggest Mistake / Exposure</label>
                 <textarea
                   value={biggestMistake}
                   onChange={(e) => setBiggestMistake(e.target.value)}
@@ -1566,7 +1605,7 @@ export const BattleTimePage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-surface-400 uppercase block">Best Play / Success Core</label>
+                <label className="hud-label block">Best Play / Success Core</label>
                 <textarea
                   value={bestPlay}
                   onChange={(e) => setBestPlay(e.target.value)}
@@ -1578,7 +1617,7 @@ export const BattleTimePage: React.FC = () => {
             </div>
 
             {/* Save Buttons */}
-            <div className="flex gap-3 pt-3 border-t border-surface-850/80">
+            <div className="flex gap-3 pt-3 border-t border-surface-800/80">
               <Button 
                 variant="secondary" 
                 size="sm" 

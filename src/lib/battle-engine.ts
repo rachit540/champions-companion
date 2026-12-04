@@ -398,7 +398,7 @@ function analyzeOpponents(
       if (resistsAllStab && resistCount > bestResistCount) {
         bestResistCount = resistCount;
         riskySwitchIn = altSwitchIn;
-        altSwitchIn = bestSwitchIn;
+        altSwitchIn = bestSwitchIn !== 'No safe switch-in' ? bestSwitchIn : 'N/A';
         bestSwitchIn = slot.pokemon.name;
       }
     });

@@ -16,6 +16,7 @@ import { useTeamStore } from '../stores/team-store';
 import { analyzeTeam } from '../lib/team-analysis';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import { Badge } from '../components/ui/Badge';
 import { Modal } from '../components/ui/Modal';
 import { searchPokemon } from '../lib/search';
 import { getTypeColor } from '../lib/type-calc';
@@ -184,7 +185,7 @@ export const TeamBuilderPage: React.FC = () => {
   return (
     <div className="page-container space-y-6 animate-fade-in pb-12">
       {/* Page Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-surface-850/60 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-surface-800 pb-5">
         <div className="space-y-1">
           <h1 className="page-title flex items-center gap-2">
             <Hammer className="text-primary-500" size={28} />
@@ -260,7 +261,7 @@ export const TeamBuilderPage: React.FC = () => {
               return (
                 <Card 
                   key={slot.slotId}
-                  className="p-5 border-surface-850 bg-surface-900/60 backdrop-blur flex flex-col justify-between min-h-[300px]"
+                  className="p-5 flex flex-col justify-between min-h-[300px]"
                 >
                   {isSlotPopulated && p ? (
                     <div className="space-y-4">
@@ -276,13 +277,7 @@ export const TeamBuilderPage: React.FC = () => {
                             <h3 className="font-extrabold text-white text-sm">{p.name}</h3>
                             <div className="flex gap-1 mt-1">
                               {p.types.map(t => (
-                                <span 
-                                  key={t} 
-                                  className="px-1.5 py-0.2 rounded text-[8px] font-bold text-white uppercase"
-                                  style={{ backgroundColor: getTypeColor(t) }}
-                                >
-                                  {t}
-                                </span>
+                                <Badge key={t} type={t} className="type-badge-sm" />
                               ))}
                             </div>
                           </div>
@@ -310,7 +305,7 @@ export const TeamBuilderPage: React.FC = () => {
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         {/* Ability Select */}
                         <div className="space-y-1">
-                          <label className="text-[10px] font-bold text-surface-500 uppercase">Ability</label>
+                          <label className="hud-label">Ability</label>
                           <select
                             value={slot.ability}
                             onChange={(e) => updateCurrentTeamSlot(slot.slotId, { ability: e.target.value })}
@@ -323,7 +318,7 @@ export const TeamBuilderPage: React.FC = () => {
 
                         {/* Item Select */}
                         <div className="space-y-1">
-                          <label className="text-[10px] font-bold text-surface-500 uppercase">Held Item</label>
+                          <label className="hud-label">Held Item</label>
                           <select
                             value={slot.item}
                             onChange={(e) => updateCurrentTeamSlot(slot.slotId, { item: e.target.value })}
@@ -341,7 +336,7 @@ export const TeamBuilderPage: React.FC = () => {
 
                       {/* Moves select list */}
                       <div className="space-y-1">
-                        <label className="text-[10px] font-bold text-surface-500 uppercase">Moveset (Pick 4)</label>
+                        <label className="hud-label">Moveset (Pick 4)</label>
                         <div className="grid grid-cols-2 gap-1.5">
                           {[0, 1, 2, 3].map((moveIndex) => (
                             <select
@@ -396,14 +391,14 @@ export const TeamBuilderPage: React.FC = () => {
         {/* Right column: Synergy, Weakness & Scores analysis dashboard */}
         <div className="space-y-6">
           {/* Team Score Display Card */}
-          <Card variant="glass" className="p-6 space-y-4 glow-primary">
+          <Card className="p-6 space-y-4">
             <div className="flex justify-between items-center">
               <div>
                 <h3 className="font-extrabold text-white text-base">Overall Team Score</h3>
                 <p className="text-[10px] text-surface-400">Based on competitive role synergy & stats.</p>
               </div>
-              <div className="w-16 h-16 rounded-full bg-primary-950 border-2 border-primary-500 flex items-center justify-center shadow-lg shadow-primary-500/20">
-                <span className="text-xl font-black text-primary-300">{analysis.score.overall}/100</span>
+              <div className="w-16 h-16 rounded-full bg-night-900 border-2 border-hud-glow/50 flex items-center justify-center shadow-glow-primary">
+                <span className="hud-value text-lg font-black text-primary-300">{analysis.score.overall}</span>
               </div>
             </div>
 
@@ -422,7 +417,7 @@ export const TeamBuilderPage: React.FC = () => {
                   </div>
                   <div className="h-1.5 rounded-full bg-surface-800 overflow-hidden">
                     <div 
-                      className="h-full bg-primary-500 rounded-full" 
+                      className="h-full bg-gradient-to-r from-primary-600 to-hud-glow rounded-full" 
                       style={{ width: `${c.val}%` }}
                     />
                   </div>
@@ -433,7 +428,7 @@ export const TeamBuilderPage: React.FC = () => {
 
           {/* Analysis Categories Tab panel */}
           <Card className="flex flex-col">
-            <div className="flex border-b border-surface-850 text-[10px] font-bold">
+            <div className="flex border-b border-surface-800 text-[10px] font-bold">
               {[
                 { id: 'overview', label: 'Cores' },
                 { id: 'weakness', label: 'Def Weakness' },
@@ -445,7 +440,7 @@ export const TeamBuilderPage: React.FC = () => {
                   onClick={() => setAnalysisTab(t.id as any)}
                   className={`flex-1 py-2.5 text-center cursor-pointer transition-colors duration-150 ${
                     analysisTab === t.id 
-                      ? 'border-b-2 border-primary-500 text-primary-400 bg-surface-950/20' 
+                      ? 'border-b-2 border-hud-glow text-primary-300 bg-primary-500/5' 
                       : 'text-surface-400 hover:text-surface-200'
                   }`}
                 >
@@ -457,7 +452,7 @@ export const TeamBuilderPage: React.FC = () => {
             <div className="p-5 min-h-[300px] max-h-[400px] overflow-y-auto">
               {analysisTab === 'overview' && (
                 <div className="space-y-4 text-xs">
-                  <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-2">Team Synergies & Cores</h4>
+                  <h4 className="hud-label mb-2">Team Synergies & Cores</h4>
                   {analysis.synergies.map((syn, synIdx) => (
                     <div key={synIdx} className="p-3 rounded-lg bg-surface-950/30 border border-surface-850/60 flex items-start gap-3">
                       <div className={`mt-0.5 rounded-full p-1 ${
@@ -480,7 +475,7 @@ export const TeamBuilderPage: React.FC = () => {
 
               {analysisTab === 'weakness' && (
                 <div className="space-y-3">
-                  <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-2">Defensive Vulnerability</h4>
+                  <h4 className="hud-label mb-2">Defensive Vulnerability</h4>
                   <div className="space-y-2 text-xs">
                     {analysis.weaknesses.map((w) => {
                       if (w.weakCount === 0) return null;
@@ -491,12 +486,7 @@ export const TeamBuilderPage: React.FC = () => {
 
                       return (
                         <div key={w.type} className="flex items-center gap-2">
-                          <span 
-                            className="w-16 px-1.5 py-0.5 rounded text-[9px] font-bold text-white uppercase text-center"
-                            style={{ backgroundColor: getTypeColor(w.type) }}
-                          >
-                            {w.type}
-                          </span>
+                          <Badge type={w.type} className="type-badge-sm w-16 justify-center" />
                           <div className="flex-1 h-3 rounded-full bg-surface-800 overflow-hidden relative">
                             <div 
                               className={`h-full ${barColor}`} 
@@ -518,7 +508,7 @@ export const TeamBuilderPage: React.FC = () => {
 
               {analysisTab === 'coverage' && (
                 <div className="space-y-3">
-                  <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-2">Offensive Coverage Gaps</h4>
+                  <h4 className="hud-label mb-2">Offensive Coverage Gaps</h4>
                   <div className="flex flex-wrap gap-1.5 text-xs">
                     {analysis.offensiveCoverage.map((o) => (
                       <div 
@@ -542,10 +532,10 @@ export const TeamBuilderPage: React.FC = () => {
 
               {analysisTab === 'threats' && (
                 <div className="space-y-4">
-                  <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-2">Top Predicted Meta Threats</h4>
+                  <h4 className="hud-label mb-2">Top Predicted Meta Threats</h4>
                   {analysis.threats.length > 0 ? (
                     analysis.threats.map((threat, tIdx) => (
-                      <div key={tIdx} className="p-3 rounded-lg bg-surface-950/40 border border-surface-800/80 space-y-2">
+                      <div key={tIdx} className="p-3 rounded-lg bg-night-900/60 border border-surface-800 space-y-2">
                         <div className="flex justify-between items-center gap-2">
                           <span className="font-extrabold text-white text-xs">{threat.pokemon.name}</span>
                           <div className="flex text-danger-500">
@@ -569,8 +559,8 @@ export const TeamBuilderPage: React.FC = () => {
 
           {/* Coach Suggestions Strip */}
           {analysis.suggestions.length > 0 && (
-            <Card className="p-5 border-primary-500/10 bg-primary-950/10 space-y-3">
-              <h4 className="text-xs font-bold text-primary-400 uppercase tracking-wider flex items-center gap-1">
+            <Card className="p-5 border-primary-500/20 bg-primary-500/5 space-y-3">
+              <h4 className="hud-label text-primary-400 flex items-center gap-1">
                 <Sparkles size={14} />
                 <span>Coach Suggestions</span>
               </h4>
@@ -634,13 +624,7 @@ export const TeamBuilderPage: React.FC = () => {
                 <span className="font-bold text-white text-xs truncate w-full">{p.name}</span>
                 <div className="flex gap-0.5 justify-center mt-1">
                   {p.types.map(t => (
-                    <div 
-                      key={t}
-                      className="px-1 py-0.2 rounded text-[7px] text-white font-bold uppercase"
-                      style={{ backgroundColor: getTypeColor(t) }}
-                    >
-                      {t.slice(0, 3)}
-                    </div>
+                    <Badge key={t} type={t} className="type-badge-sm" />
                   ))}
                 </div>
               </div>

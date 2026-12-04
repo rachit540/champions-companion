@@ -126,7 +126,7 @@ export const StatsPage: React.FC = () => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-surface-900/90 border border-surface-700/80 p-3 rounded-xl shadow-xl backdrop-blur-md">
+        <div className="bg-night-900/95 border border-surface-700 p-3 rounded-lg shadow-card-hover backdrop-blur-md">
           <p className="text-xs font-bold text-white mb-1">{data.name}</p>
           <p className="text-xs font-extrabold text-primary-400">
             Count: {data.count || data.value}
@@ -141,7 +141,7 @@ export const StatsPage: React.FC = () => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-surface-900/90 border border-surface-700/80 p-3 rounded-xl shadow-xl backdrop-blur-md space-y-1">
+        <div className="bg-night-900/95 border border-surface-700 p-3 rounded-lg shadow-card-hover backdrop-blur-md space-y-1">
           <p className="text-xs font-bold text-white">{data.name}</p>
           <div className="flex gap-1.5 items-center">
             <span className="text-[10px] text-surface-400">Primary Type:</span>
@@ -168,7 +168,7 @@ export const StatsPage: React.FC = () => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-surface-900/90 border border-surface-700/80 p-3 rounded-xl shadow-xl backdrop-blur-md flex items-center gap-3">
+        <div className="bg-night-900/95 border border-surface-700 p-3 rounded-lg shadow-card-hover backdrop-blur-md flex items-center gap-3">
           {data.sprite && <img src={data.sprite} alt={data.name} className="w-8 h-8 object-contain shrink-0" />}
           <div>
             <p className="text-xs font-bold text-white mb-0.5">{data.name}</p>
@@ -203,9 +203,9 @@ export const StatsPage: React.FC = () => {
           { label: 'Fast Species (>100 Spe)', val: pokemon.filter(p => p.baseStats.speed >= 100).length, desc: 'High sweep potential' },
           { label: 'Bulk Species (>100 HP)', val: pokemon.filter(p => p.baseStats.hp >= 100).length, desc: 'High tank/wall potential' },
         ].map((c, idx) => (
-          <Card key={idx} variant="glass" className="p-4 flex flex-col justify-between">
-            <span className="text-[10px] font-bold text-surface-500 uppercase tracking-wider">{c.label}</span>
-            <span className="text-2xl font-extrabold text-white my-1">{c.val}</span>
+          <Card key={idx} className="p-4 flex flex-col justify-between">
+            <span className="hud-label">{c.label}</span>
+            <span className="hud-value text-2xl font-extrabold text-white my-1">{c.val}</span>
             <span className="text-[9px] text-surface-400">{c.desc}</span>
           </Card>
         ))}
@@ -215,15 +215,15 @@ export const StatsPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Type Distribution Bar Chart */}
-        <Card variant="glass" className="p-6 space-y-4">
-          <div className="flex items-center gap-2 border-b border-surface-850/80 pb-3">
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center gap-2 border-b border-surface-800 pb-3">
             <Layers size={18} className="text-primary-400" />
-            <h2 className="text-sm font-extrabold text-white uppercase tracking-wider">Primary Type Distribution</h2>
+            <h2 className="text-sm font-extrabold text-white tracking-tight">Primary Type Distribution</h2>
           </div>
           <div className="h-80 w-full text-xs">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={typeDistData} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#16203a" />
                 <XAxis 
                   dataKey="name" 
                   stroke="#64748b" 
@@ -245,15 +245,15 @@ export const StatsPage: React.FC = () => {
         </Card>
 
         {/* Speed Tier Scatter Plot */}
-        <Card variant="glass" className="p-6 space-y-4">
-          <div className="flex items-center gap-2 border-b border-surface-850/80 pb-3">
+        <Card className="p-6 space-y-4">
+          <div className="flex items-center gap-2 border-b border-surface-800 pb-3">
             <ScatterIcon size={18} className="text-accent-400" />
-            <h2 className="text-sm font-extrabold text-white uppercase tracking-wider">Speed Tier vs BST Scatter Plot</h2>
+            <h2 className="text-sm font-extrabold text-white tracking-tight">Speed Tier vs BST Scatter Plot</h2>
           </div>
           <div className="h-80 w-full text-xs">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 10, right: 10, left: -20, bottom: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#16203a" />
                 <XAxis 
                   type="number" 
                   dataKey="speed" 
@@ -274,17 +274,17 @@ export const StatsPage: React.FC = () => {
                 />
                 <ZAxis type="category" dataKey="name" name="Name" />
                 <Tooltip content={<CustomScatterTooltip />} />
-                <Scatter name="Species" data={scatterData} fill="#3b82f6" shape="circle" fillOpacity={0.6} />
+                <Scatter name="Species" data={scatterData} fill="#38bdf8" shape="circle" fillOpacity={0.55} />
               </ScatterChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         {/* Team Usage rates Bar Chart */}
-        <Card variant="glass" className="p-6 space-y-4 lg:col-span-1">
-          <div className="flex items-center gap-2 border-b border-surface-850/80 pb-3">
+        <Card className="p-6 space-y-4 lg:col-span-1">
+          <div className="flex items-center gap-2 border-b border-surface-800 pb-3">
             <Users size={18} className="text-emerald-400" />
-            <h2 className="text-sm font-extrabold text-white uppercase tracking-wider">Top Team Usage Rates</h2>
+            <h2 className="text-sm font-extrabold text-white tracking-tight">Top Team Usage Rates</h2>
           </div>
           
           {teams.length === 0 ? (
@@ -296,7 +296,7 @@ export const StatsPage: React.FC = () => {
             <div className="h-80 w-full text-xs">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={teamUsageData} layout="vertical" margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#16203a" horizontal={false} />
                   <XAxis type="number" stroke="#64748b" tickLine={false} />
                   <YAxis type="category" dataKey="name" stroke="#64748b" width={80} tickLine={false} />
                   <Tooltip content={<CustomUsageTooltip />} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
@@ -314,10 +314,10 @@ export const StatsPage: React.FC = () => {
         </Card>
 
         {/* Roles Distribution Pie Chart */}
-        <Card variant="glass" className="p-6 space-y-4 lg:col-span-1">
-          <div className="flex items-center gap-2 border-b border-surface-850/80 pb-3">
+        <Card className="p-6 space-y-4 lg:col-span-1">
+          <div className="flex items-center gap-2 border-b border-surface-800 pb-3">
             <PieIcon size={18} className="text-rose-400" />
-            <h2 className="text-sm font-extrabold text-white uppercase tracking-wider">Suggested Role breakdown</h2>
+            <h2 className="text-sm font-extrabold text-white tracking-tight">Suggested Role breakdown</h2>
           </div>
           <div className="h-80 w-full text-xs flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
