@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { DisclaimerFooter } from './DisclaimerFooter';
 
@@ -10,11 +9,8 @@ interface PageLayoutProps {
 export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
   return (
     <div className="min-h-screen flex night-bg text-surface-100 font-sans antialiased">
-      {/* Sidebar - fixed left */}
-      <Sidebar isOpen={true} onToggle={() => {}} />
-
       {/* Main workspace container */}
-      <div className="flex-1 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col min-h-screen min-w-0">
         {/* Header - sticky top */}
         <Header />
 

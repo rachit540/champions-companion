@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Command, X, ShieldAlert } from 'lucide-react';
+import { Search, Command, X, ShieldAlert, Menu } from 'lucide-react';
 import { usePokemonStore } from '../../stores/pokemon-store';
 import { searchAll } from '../../lib/search';
 import type { SearchResult } from '../../lib/search';
@@ -10,7 +10,7 @@ import type { Pokemon, PokemonType, Move, Item } from '../../types/pokemon';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 
-export const Header: React.FC = () => {
+export const Header: React.FC<{ onMenuClick?: () => void }> = ({ onMenuClick }) => {
   const navigate = useNavigate();
   const { pokemon, moves, abilities, items, meta } = usePokemonStore();
   
@@ -83,28 +83,37 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="h-16 border-b border-surface-800/70 bg-night-900/70 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-40">
-        {/* Regulation Details */}
-        <div className="flex items-center gap-3">
-          <Badge variant="accent" className="font-extrabold text-[10px]">
+      <header className="h-16 border-b border-surface-800/70 bg-night-900/70 backdrop-blur-xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-30">
+        {/* Mobile nav trigger + Regulation Details */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            onClick={onMenuClick}
+            className="p-2 -ml-1 rounded-lg text-surface-300 hover:text-white hover:bg-surface-800 transition-colors cursor-pointer lg:hidden"
+            aria-label="Open navigation"
+          >
+            <Menu size={18} />
+          </button>
+
+          <Badge variant="accent" className="font-extrabold text-[10px] shrink-0">
             {meta.regulation}
           </Badge>
-          <div className="flex items-baseline gap-2">
-            <span className="hud-label">Regulation Dates</span>
-            <span className="text-xs text-surface-200 font-semibold">{meta.regulationDates}</span>
+          <div className="hidden md:flex items-baseline gap-2 min-w-0">
+            <span className="hud-label shrink-0">Regulation Dates</span>
+            <span className="text-xs text-surface-200 font-semibold truncate">{meta.regulationDates}</span>
           </div>
         </div>
 
         {/* Global Search Bar Trigger button */}
         <button
           onClick={() => setIsSearchOpen(true)}
-          className="flex items-center justify-between w-64 px-4 py-2 text-xs font-medium text-surface-400 bg-surface-950/50 hover:bg-surface-900 border border-surface-800 hover:border-primary-500/35 rounded-lg transition-all duration-150 cursor-pointer"
+          className="flex items-center justify-between gap-2 w-10 sm:w-56 lg:w-64 shrink-0 px-0 sm:px-4 py-2 text-xs font-medium text-surface-400 bg-surface-950/50 hover:bg-surface-900 border border-surface-800 hover:border-primary-500/35 rounded-lg transition-all duration-150 cursor-pointer justify-center sm:justify-between"
+          aria-label="Search meta"
         >
-          <div className="flex items-center gap-2">
-            <Search size={14} className="text-surface-500" />
-            <span>Search meta...</span>
+          <div className="flex items-center gap-2 min-w-0">
+            <Search size={14} className="text-surface-500 shrink-0" />
+            <span className="hidden sm:block truncate">Search meta...</span>
           </div>
-          <kbd className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-surface-800 text-[10px] text-surface-400 font-mono shadow-sm">
+          <kbd className="hidden sm:flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-surface-800 text-[10px] text-surface-400 font-mono shadow-sm shrink-0">
             <Command size={9} />
             <span>K</span>
           </kbd>
