@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Command, X, ShieldAlert, Menu } from 'lucide-react';
+import { Search, Command, X, ShieldAlert } from 'lucide-react';
 import { usePokemonStore } from '../../stores/pokemon-store';
 import { searchAll } from '../../lib/search';
 import type { SearchResult } from '../../lib/search';
@@ -10,7 +10,7 @@ import type { Pokemon, PokemonType, Move, Item } from '../../types/pokemon';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 
-export const Header: React.FC<{ onMenuClick?: () => void }> = ({ onMenuClick }) => {
+export const Header: React.FC = () => {
   const navigate = useNavigate();
   const { pokemon, moves, abilities, items, meta } = usePokemonStore();
   
@@ -84,16 +84,8 @@ export const Header: React.FC<{ onMenuClick?: () => void }> = ({ onMenuClick }) 
   return (
     <>
       <header className="h-16 border-b border-surface-800/70 bg-night-900/70 backdrop-blur-xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-30">
-        {/* Mobile nav trigger + Regulation Details */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
-            onClick={onMenuClick}
-            className="p-2 -ml-1 rounded-lg text-surface-300 hover:text-white hover:bg-surface-800 transition-colors cursor-pointer lg:hidden"
-            aria-label="Open navigation"
-          >
-            <Menu size={18} />
-          </button>
-
+        {/* Regulation Details */}
+        <div className="flex items-center gap-3 min-w-0">
           <Badge variant="accent" className="font-extrabold text-[10px] shrink-0">
             {meta.regulation}
           </Badge>
