@@ -83,22 +83,22 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="h-16 border-b border-surface-850/60 bg-surface-900/60 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-40">
+      <header className="h-16 border-b border-surface-800/70 bg-night-900/70 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-40">
         {/* Regulation Details */}
         <div className="flex items-center gap-3">
           <Badge variant="accent" className="font-extrabold text-[10px]">
             {meta.regulation}
           </Badge>
-          <div className="text-xs">
-            <span className="text-surface-400 font-medium">Regulation Dates:</span>{' '}
-            <span className="text-surface-200 font-semibold">{meta.regulationDates}</span>
+          <div className="flex items-baseline gap-2">
+            <span className="hud-label">Regulation Dates</span>
+            <span className="text-xs text-surface-200 font-semibold">{meta.regulationDates}</span>
           </div>
         </div>
 
         {/* Global Search Bar Trigger button */}
         <button
           onClick={() => setIsSearchOpen(true)}
-          className="flex items-center justify-between w-64 px-4 py-2 text-xs font-medium text-surface-400 bg-surface-950/40 hover:bg-surface-950/80 border border-surface-800/80 rounded-xl transition-all duration-150 cursor-pointer"
+          className="flex items-center justify-between w-64 px-4 py-2 text-xs font-medium text-surface-400 bg-surface-950/50 hover:bg-surface-900 border border-surface-800 hover:border-primary-500/35 rounded-lg transition-all duration-150 cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <Search size={14} className="text-surface-500" />

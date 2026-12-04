@@ -9,7 +9,7 @@ interface PageLayoutProps {
 
 export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex bg-surface-950 text-surface-100 font-sans antialiased">
+    <div className="min-h-screen flex night-bg text-surface-100 font-sans antialiased">
       {/* Sidebar - fixed left */}
       <Sidebar isOpen={true} onToggle={() => {}} />
 

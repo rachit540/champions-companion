@@ -13,17 +13,19 @@ export const Card: React.FC<CardProps> = ({
   className = '',
   ...props
 }) => {
-  const baseClasses = 'rounded-2xl overflow-hidden';
-  
+  const baseClasses = 'overflow-hidden';
+
+  // `default` picks the design-system surface (elevated = lift on hover).
   const variantClasses = {
-    default: 'bg-surface-900 border border-surface-800/80 shadow-md',
+    default: hoverable ? 'card-elevated' : 'card-surface',
     glass: 'glass-card',
     borderless: 'bg-surface-900 shadow-sm',
   };
 
-  const hoverClass = hoverable 
-    ? (variant === 'glass' ? 'transition-all duration-300 hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/5 hover:-translate-y-1' : 'transition-all duration-300 hover:border-surface-700 hover:shadow-lg hover:-translate-y-1')
-    : '';
+  const hoverClass =
+    hoverable && variant !== 'default'
+      ? 'transition-all duration-300 hover:border-primary-500/30 hover:-translate-y-1'
+      : '';
 
   return (
     <div
