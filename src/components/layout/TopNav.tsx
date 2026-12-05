@@ -38,7 +38,7 @@ export const TopNav: React.FC<TopNavProps> = ({ className }) => {
       {/* Row 1 — brand */}
       <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold shadow-glow-primary">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-[#fff] font-bold shadow-glow-primary">
             PC
           </div>
           <div className="flex flex-col items-start leading-tight">

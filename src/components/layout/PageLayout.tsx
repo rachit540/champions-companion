@@ -9,7 +9,7 @@ interface PageLayoutProps {
 
 export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col night-bg text-surface-100 font-sans antialiased">
+    <div className="min-h-screen flex flex-col theme-light light-bg text-surface-100 font-sans antialiased">
       {/* Top horizontal navigation bar */}
       <TopNav />
 

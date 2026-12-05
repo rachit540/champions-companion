@@ -98,6 +98,17 @@
   --color-hud-warn: #fbbf24;
   --color-hud-crit: #ee1515;
 
+  /* ── D · Paper (light) palette ────────────────────────────── */
+  --color-paper: #f5f2ee;
+  --color-paper-2: #efe9e2;
+  --color-paper-line: #e2dcd5;
+  --color-ink: #151210;
+  --color-ink-2: #3a332e;
+  --color-ink-3: #6c635b;
+  --color-ink-4: #8d847c;
+  --color-brand-red: #d81313;
+  --color-brand-red-dark: #b00d0d;
+
   /* ── C · Type scale (clean hierarchy) ─────────────────────── */
   --font-mono: 'Cascadia Code', Consolas, ui-monospace, monospace;
 
@@ -157,9 +168,76 @@
   }
 }
 
+/* ─── Light Theme Scope ──────────────────────────────────────── */
+/*
+ * Remaps the night palette to a paper palette inside any subtree carrying
+ * `.theme-light`. Tailwind utilities compile to var(--color-*), so every
+ * existing page flips without rewriting its classes one by one.
+ */
+.theme-light {
+  color-scheme: light;
+
+  /* Surfaces — inverted: darkest bg becomes lightest paper */
+  --color-surface-950: #f5f2ee;
+  --color-surface-900: #ffffff;
+  --color-surface-850: #faf8f5;
+  --color-surface-800: #e2dcd5;
+  --color-surface-700: #d3cbc2;
+  --color-surface-600: #b3a9a0;
+  --color-surface-500: #766d65;
+  --color-surface-400: #6c635b;
+  --color-surface-300: #4a423c;
+  --color-surface-200: #3a332e;
+  --color-surface-100: #151210;
+  --color-surface-50: #0f0d0b;
+
+  /* Night — page and panel backgrounds */
+  --color-night-950: #f5f2ee;
+  --color-night-900: #ffffff;
+  --color-night-850: #faf8f5;
+  --color-night-800: #f0ebe5;
+
+  /* Primary — red ramp tuned for light backgrounds */
+  --color-primary-50: #fff1f1;
+  --color-primary-100: #ffe1e1;
+  --color-primary-200: #ffc7c7;
+  --color-primary-300: #d81313;
+  --color-primary-400: #cc0f0f;
+  --color-primary-500: #c00d0d;
+  --color-primary-600: #a80b0b;
+  --color-primary-700: #8f0a0a;
+  --color-primary-800: #f7d4d4;
+  --color-primary-900: #fbe4e4;
+  --color-primary-950: #fdf1f1;
+
+  /* HUD accents need more contrast on paper */
+  --color-hud-line: #ecd2d2;
+  --color-hud-glow: #a16207;
+  --color-hud-warn: #a16207;
+  --color-hud-crit: #c00d0d;
+
+  /* `text-white` is this app's primary-text token */
+  --color-white: #151210;
+
+  /* Softer, warmer elevation */
+  --shadow-card: 0 1px 2px rgba(30, 22, 16, 0.05), 0 10px 26px -16px rgba(30, 22, 16, 0.22);
+  --shadow-card-hover: 0 2px 6px rgba(30, 22, 16, 0.07), 0 20px 42px -18px rgba(30, 22, 16, 0.28);
+  --shadow-glow-primary: 0 0 0 1px rgba(216, 19, 19, 0.22), 0 0 24px -8px rgba(216, 19, 19, 0.28);
+}
+
+/* Accent/danger text on paper needs a darker step */
+.theme-light .text-accent-400 { color: var(--color-accent-700); }
+.theme-light .text-danger-400 { color: var(--color-danger-600); }
+
+.light-bg {
+  background:
+    radial-gradient(1100px 520px at 50% -10%, rgba(216, 19, 19, 0.045), transparent 62%),
+    var(--color-paper);
+}
+
 /* ─── Base Styles ────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -167,7 +245,7 @@ html {
 }
 
 body {
-  @apply bg-surface-950 text-surface-100 font-sans antialiased;
+  @apply bg-paper text-ink font-sans antialiased;
   min-height: 100vh;
 }
 

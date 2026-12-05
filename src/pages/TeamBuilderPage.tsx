@@ -185,7 +185,7 @@ export const TeamBuilderPage: React.FC = () => {
   return (
     <div className="page-container space-y-6 animate-fade-in pb-12">
       {/* Page Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-surface-800 pb-5">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-surface-800 pb-5">
         <div className="space-y-1">
           <h1 className="page-title flex items-center gap-2">
             <Hammer className="text-primary-500" size={28} />

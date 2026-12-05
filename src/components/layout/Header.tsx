@@ -83,7 +83,7 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="h-16 border-b border-surface-800/70 bg-night-900/70 backdrop-blur-xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-30">
+      <header className="h-16 border-b border-surface-800/70 bg-night-900 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 relative z-10">
         {/* Regulation Details */}
         <div className="flex items-center gap-3 min-w-0">
           <Badge variant="accent" className="font-extrabold text-[10px] shrink-0">
@@ -157,7 +157,7 @@ export const Header: React.FC = () => {
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-colors duration-150 ${
                         idx === selectedIndex 
-                          ? 'bg-primary-600 text-white' 
+                          ? 'bg-primary-900 text-white' 
                           : 'hover:bg-surface-800/50 text-surface-300'
                       }`}
                     >
@@ -173,7 +173,7 @@ export const Header: React.FC = () => {
                           <p className={`text-sm font-semibold ${idx === selectedIndex ? 'text-white' : 'text-white'}`}>
                             {result.name}
                           </p>
-                          <p className={`text-xs ${idx === selectedIndex ? 'text-primary-100' : 'text-surface-500'}`}>
+                          <p className={`text-xs ${idx === selectedIndex ? 'text-primary-700' : 'text-surface-500'}`}>
                             {result.subtitle}
                           </p>
                         </div>

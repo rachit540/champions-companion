@@ -27,15 +27,15 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-gradient-to-b from-primary-500 to-primary-600 text-white border border-primary-400/25 ' +
+      'bg-gradient-to-b from-primary-500 to-primary-600 text-[#fff] border border-primary-400/25 ' +
       'shadow-md shadow-primary-950/40 hover:from-primary-400 hover:to-primary-500 hover:shadow-glow-primary',
     secondary:
       'bg-surface-800 text-surface-200 border border-surface-700 hover:bg-surface-700 hover:border-surface-600',
     accent:
-      'bg-gradient-to-b from-accent-400 to-accent-600 text-surface-950 font-bold border border-accent-300/40 ' +
+      'bg-gradient-to-b from-accent-400 to-accent-600 text-[#171006] font-bold border border-accent-300/40 ' +
       'shadow-md shadow-accent-950/30 hover:from-accent-300 hover:to-accent-500',
     danger:
-      'bg-gradient-to-b from-danger-500 to-danger-600 text-white border border-danger-400/25 ' +
+      'bg-gradient-to-b from-danger-500 to-danger-600 text-[#fff] border border-danger-400/25 ' +
       'shadow-md shadow-danger-950/30 hover:from-danger-400 hover:to-danger-500',
     ghost: 'bg-transparent text-surface-400 hover:bg-surface-800 hover:text-surface-100',
     glass:

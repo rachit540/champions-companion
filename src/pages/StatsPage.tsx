@@ -222,18 +222,18 @@ export const StatsPage: React.FC = () => {
           </div>
           <div className="h-80 w-full text-xs">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={typeDistData} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#16203a" />
+              <BarChart data={typeDistData} margin={{ top: 10, right: 14, left: 0, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-surface-800)" />
                 <XAxis 
                   dataKey="name" 
-                  stroke="#64748b" 
+                  stroke="var(--color-ink-4)" 
                   tickLine={false}
                   angle={-45}
                   textAnchor="end"
                   height={50}
                 />
-                <YAxis stroke="#64748b" tickLine={false} />
-                <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
+                <YAxis stroke="var(--color-ink-4)" tickLine={false} />
+                <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(21,18,16,0.05)' }} />
                 <Bar dataKey="count">
                   {typeDistData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -252,23 +252,23 @@ export const StatsPage: React.FC = () => {
           </div>
           <div className="h-80 w-full text-xs">
             <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 10, right: 10, left: -20, bottom: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#16203a" />
+              <ScatterChart margin={{ top: 10, right: 14, left: 0, bottom: 10 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-surface-800)" />
                 <XAxis 
                   type="number" 
                   dataKey="speed" 
                   name="Speed" 
                   unit=" Spe" 
-                  stroke="#64748b"
+                  stroke="var(--color-ink-4)"
                   domain={['auto', 'auto']}
                   tickLine={false}
                 />
                 <YAxis 
                   type="number" 
                   dataKey="bst" 
-                  name="BST" 
-                  unit=" BST" 
-                  stroke="#64748b"
+                  name="BST" width={46} 
+
+                  stroke="var(--color-ink-4)"
                   domain={['auto', 'auto']}
                   tickLine={false}
                 />
@@ -296,10 +296,10 @@ export const StatsPage: React.FC = () => {
             <div className="h-80 w-full text-xs">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={teamUsageData} layout="vertical" margin={{ top: 10, right: 10, left: 10, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#16203a" horizontal={false} />
-                  <XAxis type="number" stroke="#64748b" tickLine={false} />
-                  <YAxis type="category" dataKey="name" stroke="#64748b" width={80} tickLine={false} />
-                  <Tooltip content={<CustomUsageTooltip />} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-surface-800)" horizontal={false} />
+                  <XAxis type="number" stroke="var(--color-ink-4)" tickLine={false} />
+                  <YAxis type="category" dataKey="name" stroke="var(--color-ink-4)" width={80} tickLine={false} />
+                  <Tooltip content={<CustomUsageTooltip />} cursor={{ fill: 'rgba(21,18,16,0.03)' }} />
                   <Bar dataKey="percentage" fill="#10b981" radius={[0, 4, 4, 0]}>
                     {teamUsageData.map((entry, index) => {
                       const pkmn = pokemon.find(p => p.name === entry.name);
@@ -342,7 +342,7 @@ export const StatsPage: React.FC = () => {
                   verticalAlign="middle"
                   iconSize={8}
                   iconType="circle"
-                  wrapperStyle={{ color: '#cbd5e1', fontSize: '10px' }}
+                  wrapperStyle={{ color: 'var(--color-ink-3)', fontSize: '10px' }}
                 />
               </PieChart>
             </ResponsiveContainer>
