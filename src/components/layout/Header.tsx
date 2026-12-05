@@ -282,7 +282,7 @@ export const Header: React.FC = () => {
                     <div>
                       <span className="text-[9px] font-bold text-surface-500 uppercase block mb-1">Category</span>
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold text-white uppercase ${
-                        m.category === 'Physical' ? 'bg-orange-650' : m.category === 'Special' ? 'bg-blue-600' : 'bg-surface-800'
+                        m.category === 'Physical' ? 'bg-orange-650' : m.category === 'Special' ? 'bg-primary-600' : 'bg-surface-800'
                       }`}>
                         {m.category}
                       </span>

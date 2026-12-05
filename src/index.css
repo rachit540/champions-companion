@@ -14,17 +14,17 @@
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Primary palette — electric blue with warm accents */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  /* Primary palette — Poké Ball red */
+  --color-primary-50: #fff1f1;
+  --color-primary-100: #ffdede;
+  --color-primary-200: #ffc2c2;
+  --color-primary-300: #ff9a9a;
+  --color-primary-400: #ff5e5e;
+  --color-primary-500: #ee1515;
+  --color-primary-600: #cc0000;
+  --color-primary-700: #a80000;
+  --color-primary-800: #8a0505;
+  --color-primary-900: #6b0a0a;
 
   /* Accent palette — amber/gold */
   --color-accent-50: #fffbeb;
@@ -36,19 +36,19 @@
   --color-accent-600: #d97706;
   --color-accent-700: #b45309;
 
-  /* Surface colors for dark mode */
-  --color-surface-50: #f8fafc;
-  --color-surface-100: #f1f5f9;
-  --color-surface-200: #e2e8f0;
-  --color-surface-300: #cbd5e1;
-  --color-surface-400: #94a3b8;
-  --color-surface-500: #64748b;
-  --color-surface-600: #475569;
-  --color-surface-700: #334155;
-  --color-surface-800: #1e293b;
-  --color-surface-850: #172032;
-  --color-surface-900: #0f172a;
-  --color-surface-950: #020617;
+  /* Surface colors for dark mode — warm charcoal, no blue tint */
+  --color-surface-50: #faf9f8;
+  --color-surface-100: #f2efed;
+  --color-surface-200: #e3dedb;
+  --color-surface-300: #cbc4bf;
+  --color-surface-400: #9a928c;
+  --color-surface-500: #6d655f;
+  --color-surface-600: #4f4843;
+  --color-surface-700: #3a3430;
+  --color-surface-800: #292421;
+  --color-surface-850: #201c1a;
+  --color-surface-900: #171413;
+  --color-surface-950: #0b0908;
 
   /* Pokémon Type Colors — used across type badges, charts, bars */
   --color-type-normal: #A8A77A;
@@ -87,16 +87,16 @@
   --color-stat-speed: #FA92B2;
 
   /* ── A · Poké-Night depth palette ─────────────────────────── */
-  --color-night-950: #04070f;
-  --color-night-900: #070b16;
-  --color-night-850: #0b1120;
-  --color-night-800: #101828;
+  --color-night-950: #050403;
+  --color-night-900: #0a0807;
+  --color-night-850: #100d0b;
+  --color-night-800: #16120f;
 
   /* ── B · Battle Console HUD palette ───────────────────────── */
-  --color-hud-line: #1e3a5f;
-  --color-hud-glow: #38bdf8;
+  --color-hud-line: #4a2026;
+  --color-hud-glow: #fbbf24;
   --color-hud-warn: #fbbf24;
-  --color-hud-crit: #f43f5e;
+  --color-hud-crit: #ee1515;
 
   /* ── C · Type scale (clean hierarchy) ─────────────────────── */
   --font-mono: 'Cascadia Code', Consolas, ui-monospace, monospace;
@@ -115,7 +115,7 @@
   /* ── Elevation ────────────────────────────────────────────── */
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -10px rgba(0, 0, 0, 0.7);
   --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 40px -14px rgba(0, 0, 0, 0.85);
-  --shadow-glow-primary: 0 0 0 1px rgba(59, 130, 246, 0.25), 0 0 28px -6px rgba(59, 130, 246, 0.45);
+  --shadow-glow-primary: 0 0 0 1px rgba(238, 21, 21, 0.28), 0 0 28px -6px rgba(238, 21, 21, 0.45);
   --shadow-glow-crit: 0 0 0 1px rgba(244, 63, 94, 0.3), 0 0 28px -6px rgba(244, 63, 94, 0.45);
 
   /* Animations */
@@ -137,8 +137,8 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); }
-    50%      { box-shadow: 0 0 20px rgba(59, 130, 246, 0.25); }
+    0%, 100% { box-shadow: 0 0 10px rgba(238, 21, 21, 0.12); }
+    50%      { box-shadow: 0 0 20px rgba(238, 21, 21, 0.28); }
   }
 
   @keyframes rise {
@@ -287,7 +287,7 @@ body {
 
 /* ─── Glow Effects ───────────────────────────────────────────── */
 .glow-primary {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 40px rgba(59, 130, 246, 0.05);
+  box-shadow: 0 0 20px rgba(238, 21, 21, 0.16), 0 0 40px rgba(238, 21, 21, 0.06);
 }
 
 .glow-accent {
@@ -329,7 +329,7 @@ body {
   /* ── A · Page atmosphere ───────────────────────────────────── */
   .night-bg {
     background:
-      radial-gradient(1100px 520px at 50% -8%, rgba(56, 189, 248, 0.07), transparent 62%),
+      radial-gradient(1100px 520px at 50% -8%, rgba(238, 21, 21, 0.09), transparent 62%),
       radial-gradient(900px 480px at 92% 104%, rgba(245, 158, 11, 0.045), transparent 62%),
       var(--color-night-950);
     background-attachment: fixed;

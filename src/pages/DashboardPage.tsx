@@ -29,7 +29,7 @@ export const DashboardPage: React.FC = () => {
   const legendaryMons = pokemon.filter((p) => p.isLegendary).length;
 
   const quickLinks = [
-    { name: 'Pokédex Database', desc: 'Browse Pokémon stats, competitive sets, and notes.', path: '/pokedex', icon: BookOpen, color: 'from-blue-600/30 to-blue-500/10 hover:border-blue-500/50' },
+    { name: 'Pokédex Database', desc: 'Browse Pokémon stats, competitive sets, and notes.', path: '/pokedex', icon: BookOpen, color: 'from-primary-600/30 to-primary-500/10 hover:border-primary-500/50' },
     { name: 'Interactive Team Builder', desc: 'Assemble teams and get instant synergy and weakness scores.', path: '/team-builder', icon: Hammer, color: 'from-amber-600/30 to-amber-500/10 hover:border-amber-500/50' },
     { name: 'Live Battle Assistant', desc: 'Predict opponent leads, archetypes, and view switching steps.', path: '/battle-time', icon: Swords, color: 'from-rose-600/30 to-rose-500/10 hover:border-rose-500/50' },
     { name: 'Matchups Type Chart', desc: 'Interactive dual-type vulnerability and strength calculator.', path: '/type-chart', icon: Grid, color: 'from-emerald-600/30 to-emerald-500/10 hover:border-emerald-500/50' },

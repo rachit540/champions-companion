@@ -1217,7 +1217,7 @@ export const BattleTimePage: React.FC = () => {
                   <div className="space-y-4 text-xs">
                     {/* Early */}
                     <div className="relative pl-6 border-l border-surface-800">
-                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-primary-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                      <div className="absolute left-[-4.5px] top-1 w-2.5 h-2.5 rounded-full bg-primary-500 shadow-[0_0_10px_rgba(238,21,21,0.85)]" />
                       <span className="hud-label text-primary-400 block mb-1">Early game · lead phase</span>
                       <ul className="space-y-1 list-disc list-inside text-surface-400 text-[11px]">
                         {analysis.plan.earlyGame.map((s, i) => <li key={i}>{s}</li>)}
@@ -1407,7 +1407,7 @@ export const BattleTimePage: React.FC = () => {
                       <div className="flex justify-between items-center mb-1">
                         <span className={`text-[8px] font-black uppercase px-1 rounded ${
                           note.tag === 'move'
-                            ? 'bg-blue-950 text-blue-400 border border-blue-900/50'
+                            ? 'bg-primary-950 text-primary-300 border border-primary-900/50'
                             : note.tag === 'item'
                             ? 'bg-amber-950 text-amber-400 border border-amber-900/50'
                             : note.tag === 'ability'

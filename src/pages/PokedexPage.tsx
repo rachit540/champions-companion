@@ -249,7 +249,7 @@ export const PokedexPage: React.FC = () => {
           {/* Card 1: Artwork & Types info */}
           <Card className="p-8 flex flex-col items-center justify-center relative overflow-hidden">
             <div
-              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(56,189,248,0.12),transparent_62%)] pointer-events-none"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(238,21,21,0.14),transparent_62%)] pointer-events-none"
               aria-hidden="true"
             />
             {p.isLegendary && (

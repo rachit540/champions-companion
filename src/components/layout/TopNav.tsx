@@ -13,56 +13,65 @@ interface TopNavProps {
   className?: string;
 }
 
-export const TopNav: React.FC<TopNavProps> = ({ className }) => {
-  const navItems = [
-    { name: 'Dashboard', path: '/', icon: LayoutDashboard },
-    { name: 'Pokédex', path: '/pokedex', icon: BookOpen },
-    { name: 'Team Builder', path: '/team-builder', icon: Hammer },
-    { name: 'Battle Time', path: '/battle-time', icon: Swords },
-    { name: 'Type Chart', path: '/type-chart', icon: Grid },
-    { name: 'Statistics', path: '/stats', icon: TrendingUp },
-  ];
+const navItems = [
+  { name: 'Dashboard', path: '/', icon: LayoutDashboard },
+  { name: 'Pokédex', path: '/pokedex', icon: BookOpen },
+  { name: 'Team Builder', path: '/team-builder', icon: Hammer },
+  { name: 'Battle Time', path: '/battle-time', icon: Swords },
+  { name: 'Type Chart', path: '/type-chart', icon: Grid },
+  { name: 'Statistics', path: '/stats', icon: TrendingUp },
+];
 
+const linkClass = (isActive: boolean) =>
+  `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
+    isActive
+      ? 'bg-primary-500/20 text-primary-300 border border-primary-500/40'
+      : 'text-surface-400 hover:text-white hover:bg-surface-800/50 border border-transparent'
+  }`;
+
+export const TopNav: React.FC<TopNavProps> = ({ className }) => {
   return (
     <nav
-      className={`border-b border-surface-800 bg-night-900/95 backdrop-blur-xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-1 h-14 sticky top-0 z-20 ${className || ''}`}
+      className={`border-b border-surface-800 bg-night-900/95 backdrop-blur-xl sticky top-0 z-20 ${className || ''}`}
       aria-label="Primary navigation"
     >
-      {/* Brand */}
-      <div className="flex items-center gap-2 shrink-0">
-        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-danger-500 to-danger-700 flex items-center justify-center text-white font-bold shadow-[0_0_16px_-4px_rgba(244,63,94,0.6)]">
-          PC
+      {/* Row 1 — brand */}
+      <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold shadow-glow-primary">
+            PC
+          </div>
+          <div className="flex flex-col items-start leading-tight">
+            <h2 className="text-xs font-black tracking-wide text-white uppercase">
+              PKMN Champions
+            </h2>
+            <span className="text-[9px] text-accent-400">Companion App</span>
+          </div>
         </div>
-        <div className="hidden sm:flex flex-col items-start leading-tight">
-          <h2 className="text-xs font-black tracking-wide text-white uppercase">
-            PKMN Champions
-          </h2>
-          <span className="text-[9px] text-danger-300">Companion App</span>
+
+        {/* Desktop links */}
+        <div className="hidden md:flex items-center gap-0.5">
+          {navItems.map((item) => (
+            <NavLink key={item.path} to={item.path} className={({ isActive }) => linkClass(isActive)}>
+              <item.icon size={14} />
+              <span>{item.name}</span>
+            </NavLink>
+          ))}
         </div>
       </div>
 
-      {/* Horizontal nav links */}
-      <div className="hidden md:flex items-center gap-0.5">
+      {/* Row 2 — scrollable links on small screens */}
+      <div
+        className="md:hidden flex items-center gap-1 overflow-x-auto px-3 pb-2.5"
+        style={{ scrollbarWidth: 'none' }}
+      >
         {navItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
-                isActive
-                  ? 'bg-danger-500/20 text-danger-300 border border-danger-500/30'
-                  : 'text-surface-400 hover:text-white hover:bg-surface-800/50'
-              }`
-            }
-          >
-            <item.icon size={14} />
-            <span className="hidden sm:inline">{item.name}</span>
+          <NavLink key={item.path} to={item.path} className={({ isActive }) => linkClass(isActive)}>
+            <item.icon size={13} />
+            <span>{item.name}</span>
           </NavLink>
         ))}
       </div>
-
-      {/* Right: empty spacer for balance */}
-      <div className="hidden lg:flex items-center gap-2 w-20" />
     </nav>
   );
 };
