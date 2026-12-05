@@ -7,7 +7,6 @@ import {
   Swords,
   TrendingUp,
   Grid,
-  FileCheck,
 } from 'lucide-react';
 
 interface TopNavProps {
@@ -26,19 +25,19 @@ export const TopNav: React.FC<TopNavProps> = ({ className }) => {
 
   return (
     <nav
-      className={`border-b border-surface-800 bg-surface-900/90 backdrop-blur-xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-1 h-14 sticky top-0 z-20 ${className || ''}`}
+      className={`border-b border-surface-800 bg-night-900/95 backdrop-blur-xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-1 h-14 sticky top-0 z-20 ${className || ''}`}
       aria-label="Primary navigation"
     >
       {/* Brand */}
-      <div className="flex items-center gap-2.5 shrink-0">
-        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold shadow-glow-primary">
+      <div className="flex items-center gap-2 shrink-0">
+        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-danger-500 to-danger-700 flex items-center justify-center text-white font-bold shadow-[0_0_16px_-4px_rgba(244,63,94,0.6)]">
           PC
         </div>
-        <div className="hidden sm:flex items-center gap-1">
+        <div className="hidden sm:flex flex-col items-start leading-tight">
           <h2 className="text-xs font-black tracking-wide text-white uppercase">
             PKMN Champions
           </h2>
-          <span className="text-[9px] text-primary-400">Companion App</span>
+          <span className="text-[9px] text-danger-300">Companion App</span>
         </div>
       </div>
 
@@ -51,7 +50,7 @@ export const TopNav: React.FC<TopNavProps> = ({ className }) => {
             className={({ isActive }) =>
               `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
                 isActive
-                  ? 'bg-primary-600 text-white shadow-glow-primary'
+                  ? 'bg-danger-500/20 text-danger-300 border border-danger-500/30'
                   : 'text-surface-400 hover:text-white hover:bg-surface-800/50'
               }`
             }
@@ -62,15 +61,8 @@ export const TopNav: React.FC<TopNavProps> = ({ className }) => {
         ))}
       </div>
 
-      {/* Right: Metadata pill */}
-      <div className="hidden lg:flex items-center gap-2">
-        <div className="flex items-center gap-1 px-2 py-1 rounded-lg border border-surface-800 bg-night-900/50">
-          <FileCheck size={12} className="text-primary-400" />
-          <span className="text-[9px] text-primary-400 font-bold">
-            Reg M-B · Bring 6, Pick 4
-          </span>
-        </div>
-      </div>
+      {/* Right: empty spacer for balance */}
+      <div className="hidden lg:flex items-center gap-2 w-20" />
     </nav>
   );
 };
