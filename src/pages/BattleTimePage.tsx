@@ -888,7 +888,7 @@ export const BattleTimePage: React.FC = () => {
               className={`p-4 relative flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 min-h-36 ${
                 pkmn 
                   ? 'border-surface-800 hover:border-primary-500/40' 
-                  : 'border-dashed border-surface-800 hover:border-primary-500/40 bg-night-900/40'
+                  : 'border-dashed border-surface-600/70 hover:border-primary-500/50 bg-night-900/40'
               }`}
               onClick={() => {
                 setActiveOpponentIndex(idx);

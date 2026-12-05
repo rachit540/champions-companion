@@ -226,6 +226,13 @@
 }
 
 /* Accent/danger text on paper needs a darker step */
+/* Type pills: keep the colour, drop the heavy neon halo */
+.theme-light .type-badge {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--type-color, currentColor) 28%, transparent),
+    0 2px 8px -6px color-mix(in srgb, var(--type-color, currentColor) 45%, transparent);
+}
+
 .theme-light .text-accent-400 { color: var(--color-accent-700); }
 .theme-light .text-danger-400 { color: var(--color-danger-600); }
 

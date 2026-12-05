@@ -375,7 +375,7 @@ export const TeamBuilderPage: React.FC = () => {
                   ) : (
                     <div 
                       onClick={() => setActiveSlotId(slot.slotId)}
-                      className="flex-grow border-2 border-dashed border-surface-800 hover:border-primary-500/30 rounded-xl flex flex-col items-center justify-center p-8 text-center cursor-pointer transition-colors duration-150 bg-surface-950/20 hover:bg-surface-950/40"
+                      className="flex-grow border-2 border-dashed border-surface-600/60 hover:border-primary-500/40 rounded-xl flex flex-col items-center justify-center p-8 text-center cursor-pointer transition-colors duration-150 bg-surface-950/20 hover:bg-surface-950/40"
                     >
                       <Plus className="text-surface-600 mb-2" size={28} />
                       <span className="text-xs font-bold text-surface-400">Add Pokémon</span>
